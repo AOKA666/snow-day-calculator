@@ -1,0 +1,39 @@
+{
+  "title": "Cookies – Snow Day Calculator",
+  "description": "What the Snow Day Calculator places in your browser: no advertising or tracking cookies, no sign-in cookies, and no history of the ZIP codes you check.",
+  "h1": "Cookies",
+  "heroText": "This page lists what the site places in your browser. The short version: no advertising or tracking cookies, because the site runs no ads and has no accounts.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-site-sets",
+      "title": "What this site sets",
+      "body": "The site sets no advertising, tracking or sign-in cookies, because there is nothing to sign in to and no ads. It also keeps no history of the ZIP codes you check: the forecast is read for your ZIP and shown on the page, and nothing about your search is written to your device. The site counts anonymous usage through its own backend, aggregate numbers with no identifier. The one thing it can write in your browser is a short-lived technical flag in session storage, and only if the page's code fails to load, so it can reload once instead of looping."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies and site data in its settings. Nothing on this site depends on stored data: with cookies and site data blocked or cleared, the calculator works exactly the same."
+    },
+    {
+      "id": "more-detail",
+      "title": "More detail",
+      "body": "The privacy policy describes how the site handles everything else, including messages sent through the contact form, and the terms of service govern use of the snowfall forecast tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Snow Day Calculator"
+    }
+  }
+}

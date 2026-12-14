@@ -1,0 +1,77 @@
+{
+  "title": "Terms of Service – Snow Day Calculator",
+  "description": "The rules for using the Snow Day Calculator: what the estimate is and is not, what you may not do with the site, and what follows from breaking these terms.",
+  "h1": "Terms of Service",
+  "heroText": "These terms are a contract between you and the site's owner. By using the Snow Day Calculator you accept them. Read them alongside the privacy policy, which covers data.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-tool-is",
+      "title": "What the tool is",
+      "body": "The Snow Day Calculator is a snow day predictor. For a US ZIP code it reads the National Weather Service forecast and estimates the chance schools close tomorrow, shown as a probability with a breakdown of the factors behind it, and repeats the estimate for the next school days the forecast can see.",
+      "items": [
+        {
+          "title": "It is an estimate",
+          "body": "Calculator accuracy is limited by the forecast itself: a snowfall forecast can shift hours before a storm, and the number this tool shows is an estimate, not a prediction anyone must act on."
+        },
+        {
+          "title": "Districts decide",
+          "body": "A closing is decided by each school district under its own school district policy, weighing factors such as bus routes, road conditions and how many makeup days the calendar has left. This tool does not speak for any district."
+        },
+        {
+          "title": "Weather warnings",
+          "body": "For safety decisions during a winter storm warning, follow the National Weather Service and your local officials, not this page."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may not do",
+      "body": "You may use the site for yourself, your family, your class or your newsroom, and you may quote a result with a link back. You may not do the following.",
+      "items": [
+        {
+          "title": "Automated bulk access",
+          "body": "No scraping, harvesting or automated requests at a scale that burdens the site or the forecast data it reads."
+        },
+        {
+          "title": "Misrepresentation",
+          "body": "No presenting the site as affiliated with, endorsed by or operated by the National Weather Service, any school district, or any other organization."
+        },
+        {
+          "title": "Interference and unlawful use",
+          "body": "No attempts to break, overload or gain unauthorized access to the site, and no use of it for anything unlawful."
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "body": "If you break these terms, the owner may limit or suspend your access to the site, block the networks or tools involved, and remove content you posted through the site's forms. There are no paid subscriptions on this site today; if one is introduced, these terms will state that the owner may cancel a subscription without refunding its used portion."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site is provided as is. The owner does not promise that the forecast data is complete or that the estimate is correct, and is not liable for a decision you make based on a result, including travel or attendance decisions on a storm day. Nothing here creates a duty of care toward you."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may be updated as the site changes. The version on this page is the one in force, and material changes are described here in plain words."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Snow Day Calculator"
+    }
+  }
+}
