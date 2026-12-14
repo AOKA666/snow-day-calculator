@@ -750,7 +750,7 @@
     {
       "id": "snow-day-chance",
       "title": "Snow Day Chance",
-      "jtbd": "For a US ZIP code, fetch the National Weather Service forecast in the visitor's browser and compute the chance schools close tomorrow, with the probability, a factor breakdown (snowfall, timing, temperature, ice, wind) and the forecast time",
+      "jtbd": "For a US ZIP code, fetch the National Weather Service forecast (relayed through this site's own server, which stores nothing) and compute the chance schools close tomorrow, with the probability, a factor breakdown (snowfall, timing, temperature, ice, wind) and the forecast time.",
       "inputs": [
         {
           "id": "zip",
