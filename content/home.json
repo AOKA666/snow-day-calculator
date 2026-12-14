@@ -196,11 +196,6 @@
           "body": "If school closes, that day usually has to be made up later in the year. Your district's calendar decides when, and repeated closures can push makeup days to the end of the term."
         }
       ]
-    },
-    {
-      "id": "closing",
-      "title": "Check tomorrow's odds now",
-      "body": "Forecasts move all night, so run your zip code again before bed and once more in the morning."
     }
   ],
   "faq": [
@@ -299,5 +294,10 @@
         ]
       }
     ]
+  },
+  "closing": {
+    "id": "closing",
+    "title": "Check tomorrow's odds now",
+    "body": "Forecasts move all night, so run your zip code again before bed and once more in the morning."
   }
 }

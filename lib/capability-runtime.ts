@@ -58,6 +58,8 @@ export type Dataset = { columns: string[]; rows: DatasetRow[]; lastCheckedAt?: s
 export type CapabilityRunContext = {
   params: Record<string, string | number | boolean | string[]>;
   dataset?: Dataset;
+  /** A run-scoped progress hook: a long job reports its stage ("locating", "forecast", …) while it works. */
+  onStage?: (stage: string) => void;
 };
 
 export type CapabilityResult = {
@@ -69,6 +71,8 @@ export type CapabilityResult = {
   text?: string;
   value?: { label: string; value: string; status?: string };
   table?: Dataset & { total: number };
+  /** A site's own rich result (its gauges, its verdict), carried through for the custom panel that renders it. */
+  payload?: unknown;
 };
 
 export type CapabilityRunner = (

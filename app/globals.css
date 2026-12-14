@@ -1,45 +1,760 @@
-@import "tailwindcss";
-@import "./frame-theme.css";
+/*
+ * Snow Day Calculator — the site's own look.
+ *
+ * The platform's layout kit (app/frame.css, app/frame-theme.css) owns the
+ * page's lines, spacing and type scale; the recipe (components/native/
+ * recipe-styles.ts) owns the control skins. This file paints the site:
+ * the navy ground the tool's light card sits on, the amber accent, the
+ * display face, and every piece of the tool's result — the verdict, the
+ * factor gauges, the working moment — plus the tables and band rows the
+ * sections below the tool use.
+ */
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+@import url("https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&display=swap");
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  /* --ground paints the page's navy (html/body, the hero and the chrome);
+     --background is the reading ground the ink tokens are tuned for. */
+  --ground: #1B2B3C;
+  --background: #F5F8FB;
+  --surface: #F5F8FB;
+  --surface-alt: #E4EBF2;
+  --text: #16242F;
+  --text-inverse: #EDF2F7;
+  --muted: #5A6B7A;
+  --muted-inverse: #A7B8C6;
+  --text-muted: #5A6B7A;
+  --text-inverse-muted: #A7B8C6;
+  --accent: #E8A13C;
+  --accent-deep: #C07E1F;
+  --accent-ink: #1B2B3C;
+  --on-accent: #1B2B3C;
+  --accent-hover: #D08F28;
+  --accent-active: #B57718;
+  --danger: #B3423A;
+  --danger-bg: #FBEDEC;
+  --line: #C6D2DC;
+  --line-strong: #7A8C9B;
+  --radius: 14px;
+  --radius-control: 10px;
+  --gauge-track: #DCE5EC;
+  --font-text: "Chivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", Arial, sans-serif;
+}
+
+/* ---------- base ---------- */
+
+html {
+  background: var(--ground);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text-inverse);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A light panel: the card surface the tool, the form and the tables share. */
+.ss-panel {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: var(--space-s-l);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 2px;
+}
+
+/* Skip link: invisible until it takes focus, then the first thing on screen. */
+.ss-skip {
+  position: absolute;
+  left: -100vw;
+  top: 12px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+}
+
+.ss-skip:focus-visible {
+  left: 12px;
+}
+
+/* ---------- chrome: header + footer on the darker navy ---------- */
+
+.ss-header {
+  background: #16242F;
+  border-block-end: 1px solid rgba(237, 242, 247, 0.14);
+}
+
+.ss-header a:not(.ss-brand) {
+  color: var(--text-inverse);
+}
+
+.ss-header a:not(.ss-brand):hover {
+  color: var(--accent);
+}
+
+.ss-header a:not(.ss-brand)[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ss-header-menu[open] summary,
+.ss-header-group[open] summary {
+  color: var(--accent);
+}
+
+.ss-header-drawer,
+.ss-header-drop {
+  background: #16242F;
+  border: 1px solid rgba(237, 242, 247, 0.2);
+  border-radius: var(--radius-control);
+  box-shadow: 0 12px 32px rgba(9, 16, 24, 0.5);
+}
+
+.ss-header-drawer a,
+.ss-header-drop a {
+  color: var(--text-inverse);
+}
+
+.ss-header-drawer a:hover,
+.ss-header-drop a:hover {
+  color: var(--accent);
+}
+
+.ss-footer {
+  background: #16242F;
+  border-block-start: 1px solid rgba(237, 242, 247, 0.14);
+}
+
+.ss-footer-group h2 {
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-inverse);
+  margin: 0 0 var(--ss-related);
+}
+
+.ss-footer-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ss-footer a {
+  color: var(--muted-inverse);
+}
+
+.ss-footer a:hover {
+  color: var(--accent);
+}
+
+.ss-footer-small {
+  color: var(--muted-inverse);
+}
+
+/* ---------- sections on the navy ground ---------- */
+
+.ss-section h1,
+.ss-section h2,
+.ss-section h3 {
+  color: var(--text-inverse);
+}
+
+.ss-section .ss-lead,
+.ss-hero-intro {
+  color: var(--muted-inverse);
+}
+
+.ss-flow p {
+  color: var(--text-inverse);
+}
+
+/* The light cards painted inside the navy sections set their own ink; these
+   rules beat the p rule above, so every line reads on the card's ground. */
+.ss-flow .ss-table-checked,
+.ss-table-card .ss-table-checked {
+  color: var(--muted);
+}
+
+.ss-flow .ss-band-mean,
+.ss-band-row .ss-band-mean {
+  color: var(--text);
+}
+
+main :where(a:not([class])) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+main :where(a:not([class])):hover {
+  color: #F0B65C;
+}
+
+/* A band section paints the light ground; its text flips back to the dark ink. */
+.ss-band {
+  color: var(--text);
+}
+
+.ss-band .ss-flow p,
+.ss-band .ss-lead {
+  color: var(--muted);
+}
+
+.ss-band h1, .ss-band h2, .ss-band h3 {
+  color: var(--text);
+}
+
+.ss-band :where(a:not([class])) {
+  color: var(--accent-deep);
+}
+
+.ss-band :where(a:not([class])):hover {
+  color: var(--accent-active);
+}
+
+/* The closing action is one underlined text link back to the tool. */
+.ss-closing-action a {
+  color: var(--accent-deep);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ss-closing-action a:hover {
+  color: var(--accent-active);
+}
+
+/* ---------- the hero: one compact line, the tool, the short answer ---------- */
+
+.ss-hero-head > h1 {
+  justify-self: start;
+  text-align: start;
+  max-inline-size: 16ch;
+  font-size: clamp(38px, 4.4vw, 60px);
+  margin: 0;
+}
+
+/* ---------- the tool card ---------- */
+
+.ss-tool {
+  color: var(--text);
+}
+
+.ss-fields {
+  gap: var(--ss-group);
+}
+
+/* The zip row: input and the example chip on one line, wrapping on a phone. */
+.ss-zip-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ss-zip-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+/* Inputs and textareas the recipe styles get a slightly deeper edge so the
+   control reads at 3:1 against the card (WCAG 1.4.11, non-text). */
+input[type="text"],
+input[type="email"],
+textarea {
+  border-color: var(--line-strong);
+}
+
+input[type="email"] {
+  height: 48px;
+  background: #fff;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font: inherit;
+  inline-size: 100%;
+}
+
+input[type="email"]:hover,
+textarea:hover {
+  border-color: var(--text);
+}
+
+input[type="email"]:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 1px;
+  border-color: var(--accent-deep);
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+  background: #fff;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font: inherit;
+  inline-size: 100%;
+  padding: 10px 14px;
+}
+
+.chip {
+  border: 1.5px solid var(--line-strong);
+}
+
+/* The tool's error line, next to the control that caused it. */
+.ss-error-line {
+  margin: var(--ss-related) 0 0;
+  padding: 12px 16px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ss-error-line[hidden] {
+  display: none;
+}
+
+/* The working moment: what is happening now, and a bar that keeps moving. */
+.working {
+  display: grid;
+  gap: 14px;
+}
+
+.working-label {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.working-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--gauge-track);
+  overflow: hidden;
+}
+
+.working-fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--w, 12%);
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 600ms ease;
+}
+
+/* ---------- the result ---------- */
+
+.ss-result {
+  display: grid;
+  gap: var(--ss-group);
+  align-content: start;
+}
+
+.result-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.verdict {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.verdict-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(64px, 7vw, 92px);
+  line-height: 0.95;
+  color: var(--accent-deep);
+}
+
+.verdict-sentence {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.place {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Factor gauges: name, a bar that fills to the factor's weight, its word. */
+.factors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.factor {
+  display: grid;
+  grid-template-columns: minmax(84px, 112px) 1fr minmax(72px, 96px);
+  gap: 12px;
+  align-items: center;
+}
+
+.factor-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.gauge {
+  position: relative;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--gauge-track);
+  overflow: hidden;
+}
+
+.gauge .fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--w, 0%);
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.5s ease-out;
+}
+
+.gauge .fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(27, 43, 60, 0.16) 0 1px, transparent 1px 14px);
+}
+
+.factor-val {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: end;
+}
+
+.forecast-time {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* The next school days: white day chips with the day's percentage in display type. */
+.week {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.week .day {
+  background: #fff;
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.week .day b {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+/* The result's arrival: short, and shown at once for reduced motion. */
+.ss-result > :not(.working) {
+  animation: result-rise 0.35s ease-out both;
+}
+
+@keyframes result-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- tables on a light card ---------- */
+
+.ss-table-card {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: var(--space-s-l);
+  overflow-x: auto;
+}
+
+.ss-table-card caption {
+  text-align: start;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-block-end: var(--ss-related);
+}
+
+.ss-table-checked {
+  margin: -4px 0 var(--ss-group);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ss-table-card table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.ss-table-card th {
+  text-align: start;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-block-end: 2px solid var(--muted);
+}
+
+.ss-table-card td {
+  padding: 12px 14px;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.ss-table-card tr:last-child > td {
+  border-block-end: 0;
+}
+
+.ss-table-entity {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+}
+
+.ss-table-entity img {
+  inline-size: 22px;
+  block-size: 22px;
+  flex: none;
+}
+
+/* ---------- verdict bands as snow-gauge notch rows ---------- */
+
+.ss-bands {
+  display: grid;
+  gap: 12px;
+}
+
+.ss-bands-title {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-inverse);
+}
+
+.ss-band-row {
+  display: grid;
+  grid-template-columns: minmax(74px, auto) 1fr;
+  gap: 8px 14px;
+  align-items: center;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
+}
+
+.ss-band-range {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+
+.ss-band-gauge {
+  position: relative;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--gauge-track);
+  overflow: hidden;
+}
+
+.ss-band-gauge > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.ss-band-mean {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* ---------- the contact form ---------- */
+
+.ss-form {
+  display: grid;
+  gap: var(--ss-group);
+}
+
+.ss-form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.ss-form-field label {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.ss-form .ss-hint {
+  margin: 0;
+}
+
+.ss-form-status {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.ss-form-status[data-ok="true"] {
+  color: var(--text);
+}
+
+/* ---------- motion that respects the visitor ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge .fill {
+    transition: none;
+  }
+
+  .working-fill {
+    transition: none;
+  }
+
+  .ss-result > :not(.working) {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- the phone ---------- */
+
+@media (max-width: 640px) {
+  .factor {
+    grid-template-columns: 1fr auto;
+  }
+
+  .factor .gauge {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .factor-val {
+    text-align: end;
+  }
+
+  button.ss-primary {
+    inline-size: 100%;
+  }
+
+  .chip {
+    inline-size: 100%;
+    text-align: center;
+  }
+
+  .ss-zip-row input {
+    flex: 1 1 100%;
+  }
+
+  .verdict-number {
+    font-size: 72px;
+  }
+}
+
+/* ---------- the kit's floating "On this page" rail ---------- */
+
+/* The rail floats over whatever ground sits behind it, so it carries this
+   site's surface and ink; its label keeps the site's case, not caps. */
+.ss-index-nav {
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  box-shadow: 0 14px 36px rgba(9, 18, 26, 0.3);
+}
+
+.ss-index-label {
+  margin: 0 0 8px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ss-index-list a {
+  color: var(--muted);
+}
+
+.ss-index-list a:hover,
+.ss-index-list a[aria-current="location"] {
+  color: var(--text);
 }

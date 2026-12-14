@@ -156,10 +156,102 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ── The site's own backend: the measurement kit's event sink and the contact
+// form's storage, both kept in the site's own D1 database (binding DB in
+// wrangler.toml, migrated by migrations/). This site sells nothing, so no
+// payment endpoint exists here and the event sink refuses the payment
+// platform's reserved names. GET on an /api/ path is a visitor opening a
+// backend address in a browser: it answers with a redirect to a page, never
+// raw JSON or an error body. Rate limiting keeps a per-visitor window in
+// isolate memory only; nothing identifying is persisted for aggregate events.
+const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const rateBuckets = new Map();
+
+function apiHeaders(extra) {
+  return {
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+    ...extra,
+  };
+}
+
+function apiJson(status, body) {
+  return new Response(JSON.stringify(body ?? { ok: true }), { status, headers: apiHeaders({ "Content-Type": "application/json; charset=utf-8" }) });
+}
+
+function rateLimited(visitorKey, now = Date.now(), windowMs = 60000, max = 240) {
+  const cutoff = now - windowMs;
+  const times = rateBuckets.get(visitorKey) ?? [];
+  while (times.length && times[0] < cutoff) times.shift();
+  const full = times.length >= max;
+  if (!full) times.push(now);
+  rateBuckets.set(visitorKey, times);
+  if (rateBuckets.size > 5000) for (const [key, value] of rateBuckets) if (!value.length || value[value.length - 1] < cutoff) rateBuckets.delete(key);
+  return full;
+}
+
+function visitorKeyOf(request) {
+  return request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "anon";
+}
+
+function hexId(prefix) {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return prefix + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function handleApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/api";
+  if (request.method !== "POST") {
+    const dest = path === "/api/_site/contact" ? "/contact/" : "/";
+    return Response.redirect(new URL(dest, url.origin).toString(), 302);
+  }
+  if (rateLimited(visitorKeyOf(request))) return apiJson(429, { ok: false, error: "rate_limited" });
+  let body;
+  try { body = await request.json(); } catch { return apiJson(400, { ok: false, error: "bad_json" }); }
+  if (!env.DB) return apiJson(503, { ok: false, error: "storage_unavailable" });
+  if (path === "/api/_site/events") {
+    const name = typeof body?.name === "string" ? body.name : "";
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return apiJson(400, { ok: false, error: "bad_name" });
+    if (RESERVED_EVENT_NAMES.has(name)) return apiJson(400, { ok: false, error: "reserved_name" });
+    const sid = typeof body?.sid === "string" ? body.sid.trim().slice(0, 64) : "";
+    const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? { ...body.props } : {};
+    // Aggregate events carry no identifiers: the kit strips them, the sink enforces it.
+    if (!sid) { delete props.attempt_id; delete props.checkout; delete props.checkout_reference; }
+    const eventPath = typeof body?.path === "string" ? body.path.slice(0, 300) : "/";
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(hexId("evt_"), name, eventPath, JSON.stringify(props), new Date().toISOString(), sid || null).run();
+    return new Response(null, { status: 204, headers: apiHeaders() });
+  }
+  if (path === "/api/_site/contact") {
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    if (!message || message.length > 10000) return apiJson(400, { ok: false, error: "bad_message" });
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return apiJson(400, { ok: false, error: "bad_email" });
+    const payload = { message, email: email || null };
+    if (typeof body?.topic === "string" && body.topic.trim()) payload.topic = body.topic.trim().slice(0, 120);
+    const pagePath = typeof body?.path === "string" ? body.path.slice(0, 300) : "/";
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+      .bind(hexId("msg_"), pagePath, JSON.stringify(payload), new Date().toISOString()).run();
+    return apiJson(200, { ok: true });
+  }
+  return apiJson(404, { ok: false, error: "unknown_endpoint" });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      try {
+        return await handleApi(request, env);
+      } catch (error) {
+        console.warn(`api-error:${error?.message ?? error}`);
+        return apiJson(500, { ok: false, error: "server_error" });
+      }
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

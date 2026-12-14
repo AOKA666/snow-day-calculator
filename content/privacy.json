@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Your ZIP code",
-          "body": "It stays in your browser. The chance of a snow day is computed on your own device, and recent ZIP codes are kept only in your browser's local storage so you can recheck them."
+          "body": "It stays in your browser. The chance of a snow day is computed on your own device, and the site keeps no history of the ZIP codes you check: close the tab and the search is gone."
         },
         {
           "title": "The forecast",
@@ -62,6 +62,11 @@
           "body": "The cookies page lists what this site sets in your browser, and the terms of service govern your use of the snow day predictor."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and how long it took) so errors can be debugged without keeping anyone's data. The calculator has no upload step at all: your ZIP code stays in your browser, and the forecast request goes from your browser straight to the National Weather Service."
     }
   ],
   "schema": {

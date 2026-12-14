@@ -1,6 +1,6 @@
 {
   "title": "Cookies – Snow Day Calculator",
-  "description": "What the Snow Day Calculator sets in your browser: no advertising or tracking cookies, no sign-in cookies, and recent ZIP codes kept only on your own device.",
+  "description": "What the Snow Day Calculator places in your browser: no advertising or tracking cookies, no sign-in cookies, and no history of the ZIP codes you check.",
   "h1": "Cookies",
   "heroText": "This page lists what the site places in your browser. The short version: no advertising or tracking cookies, because the site runs no ads and has no accounts.",
   "ctas": [
@@ -14,12 +14,12 @@
     {
       "id": "what-this-site-sets",
       "title": "What this site sets",
-      "body": "The site sets no advertising, tracking or cross-site cookies, and no sign-in cookies, because there is nothing to sign in to. When you check a snow day predictor result for more than one ZIP code, the recent codes are saved in your browser's local storage on your own device so you can reopen them. That storage never leaves your browser and can be cleared with it."
+      "body": "The site sets no advertising, tracking or sign-in cookies, because there is nothing to sign in to and no ads. It also keeps no history of the ZIP codes you check: your browser fetches the forecast, the page shows the result, and nothing about your search is written to your device. The one thing the site can write is a short-lived technical flag in your browser's session storage, and only if the page's code fails to load, so it can reload once instead of looping."
     },
     {
       "id": "controlling-cookies",
       "title": "Controlling cookies",
-      "body": "Every browser lets you block or delete cookies and site data in its settings. Clearing this site's data removes the saved ZIP code list; nothing else on the site depends on it, and the calculator works the same without it."
+      "body": "Every browser lets you block or delete cookies and site data in its settings. Nothing on this site depends on stored data: with cookies and site data blocked or cleared, the calculator works exactly the same."
     },
     {
       "id": "more-detail",
