@@ -19,23 +19,23 @@
     {
       "id": "what-the-number-means",
       "title": "What the number means",
-      "body": "The percentage is an estimate of how likely schools in your area cancel classes for weather tomorrow, not a guarantee. It is built from five things the forecast describes, and the breakdown under the result shows how much each one pushes your snow day percentage up or down.",
+      "body": "The percentage is an estimate of how likely schools in your area cancel classes for weather tomorrow, not a guarantee. It is built from five things the forecast describes, and the breakdown under the result shows each one as its own gauge — a word like heavy or morning commute plus its weight out of 100 — so you can see exactly what pushes your snow day percentage up or down.",
       "items": [
         {
-          "title": "Snowfall amount",
-          "body": "How many inches the forecast expects. A dusting rarely closes school; six inches or more in a district that owns few plows often does."
+          "title": "Snowfall",
+          "body": "The headline trigger. A forecast of six inches or more landing overnight points at a closed district; an inch or two usually means the plows handle it."
         },
         {
-          "title": "Storm timing",
-          "body": "When the snow arrives matters as much as how much. Snow during the morning commute is far more disruptive than the same storm overnight."
+          "title": "Timing",
+          "body": "Snow during the morning commute disrupts far more than the same storm finishing by dawn or holding off until after dismissal."
         },
         {
           "title": "Temperature",
-          "body": "Colder air keeps snow on roads and makes salt less effective. A wet 34°F storm is easier to clear than a dry 12°F one."
+          "body": "Cold air decides whether treatment works. Single-digit mornings make roads hard to clear and buses hard to start."
         },
         {
-          "title": "Ice accumulation",
-          "body": "Even a thin glaze of freezing rain can close school when heavier snow would not, because ice is harder to clear and more dangerous to drive on."
+          "title": "Ice",
+          "body": "Even a thin glaze doubles the caution: ice closures happen on amounts that would be a non-event as snow."
         },
         {
           "title": "Wind",
@@ -107,11 +107,11 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, all of them on this page, with nothing to install and nothing to sign up for.",
+      "body": "Four steps, all of them on this page, with nothing to install and nothing to sign up for.",
       "steps": [
         {
           "title": "Enter your zip code",
-          "body": "The zip code pins the forecast to your exact area, so two districts ten miles apart can get different answers from the same storm."
+          "body": "The zip code pins the forecast to your exact area, so two districts ten miles apart can get different answers from the same storm. Not sure where to start? The example beside the field fills in Buffalo, NY, so you can watch a worked result first."
         },
         {
           "title": "The live forecast is fetched",
@@ -119,7 +119,7 @@
         },
         {
           "title": "The percentage is computed on your device",
-          "body": "A transparent model weighs snowfall, timing, temperature, ice and wind into one number. No personal data leaves your browser to do this."
+          "body": "A transparent model weighs snowfall, timing, temperature, ice and wind into one percentage and a verdict sentence, then repeats the estimate for the next school days the forecast can see. No personal data leaves your browser to do this."
         },
         {
           "title": "Refresh as the storm gets closer",
@@ -181,35 +181,40 @@
     {
       "id": "when-to-check",
       "title": "When to check school closings tomorrow",
-      "body": "The night before a storm is when forecasts are still moving, so the number you see at 9 p.m. can differ from the one at 6 a.m. Check once in the evening to plan homework and rides, then again in the morning after the overnight forecast runs. The final call always belongs to your school district, which weighs road conditions and its own calendar of makeup days on top of the weather. If a result looks badly off from what your district actually decided, [tell us what you saw](/contact/) so the model notes can improve.",
+      "body": "The most useful check is the one closest to the decision. A result worth trusting comes from the newest forecast, so run it the night before and again early in the morning, and treat the second run as the one that matters. If a result looks wrong for your area, say so through the [form on the contact page](/contact/).",
       "steps": [
         {
-          "title": "The evening before",
-          "body": "Snow day calculator searches peak the night before a storm, and for good reason: this is when you set the alarm and the expectations at home. Treat an early number as a first draft."
+          "title": "The night before",
+          "body": "Run your zip code once the evening forecast is out. A number sitting in the 50–79% band is a genuine coin flip, and the morning forecast update usually decides it."
         },
         {
-          "title": "Early morning",
-          "body": "Overnight model runs have the freshest radar and temperature data. A probability that held high overnight is much more reliable than one that climbed in the last hour."
+          "title": "Early in the morning",
+          "body": "Run it again before the district decides. The overnight forecast update is in by then, and it is the same data your superintendent's team is reading."
         },
         {
-          "title": "After the decision",
-          "body": "If school closes, that day usually has to be made up later in the year. Your district's calendar decides when, and repeated closures can push makeup days to the end of the term."
+          "title": "If the result looks wrong",
+          "body": "Say so through the [form on the contact page](/contact/): the zip code, the percentage you saw and what your district actually did. Those reports are what tune the model between winters."
         }
       ]
+    },
+    {
+      "id": "closing",
+      "title": "Check tomorrow's odds now",
+      "body": "Forecasts move all night, so run your zip code again before bed and once more in the morning."
     }
   ],
   "faq": [
     {
-      "question": "How accurate is this snow day calculator?",
-      "answer": "It is an estimate, not a promise. The percentage reads the same official forecast your district's staff read, then applies a model for how that weather usually affects schools. When the forecast is right, the number is a good guide; when a storm shifts 50 miles overnight, any forecast-based estimate shifts with it. That is why the result shows its forecast time and rewards a morning refresh."
+      "question": "How accurate is the snow day calculator?",
+      "answer": "Treat it as a weather-based estimate, not a promise. It reads the same official forecast your district does and weighs the factors that matter — snowfall amount, timing, temperature, ice and wind — but a superintendent weighs bus routes and makeup days on top of the weather. The further out you check, the more the forecast itself can move."
     },
     {
       "question": "Does it work outside the United States?",
-      "answer": "No. The forecast data comes from the National Weather Service, which covers US zip codes only. Students and parents in Canada or elsewhere can use the same idea with their local weather agency's forecast, but this tool cannot compute their percentage today."
+      "answer": "No. The National Weather Service publishes point forecasts for US locations only, so the tool answers US ZIP codes. For a location outside the US, your country's own weather service is the equivalent source."
     },
     {
       "question": "Do I need an account, and what happens to my zip code?",
-      "answer": "No account, sign-in or download is involved. The forecast request and the calculation both happen in your browser; your searches are not stored on a server by this site. The details of what the site does and does not keep are in the [privacy policy](/privacy/)."
+      "answer": "No account, sign-in or download is involved. The forecast request and the calculation both happen in your browser; your searches are not stored on a server by this site. The details of what the site does and does not keep are in the privacy policy."
     },
     {
       "question": "Why did my percentage change since last night?",
@@ -221,7 +226,7 @@
     },
     {
       "question": "What if the result seems wrong for my area?",
-      "answer": "Tell us. Include the zip code, the date, the percentage you saw and what your district actually did, through the form on the [contact page](/contact/). Reports like that are the most useful signal for tuning the model between winters."
+      "answer": "Tell us. Include the zip code, the date, the percentage you saw and what your district actually did, through the form on the contact page. Reports like that are the most useful signal for tuning the model between winters."
     }
   ],
   "schema": {

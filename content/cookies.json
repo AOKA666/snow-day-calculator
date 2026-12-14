@@ -14,7 +14,7 @@
     {
       "id": "what-this-site-sets",
       "title": "What this site sets",
-      "body": "The site sets no advertising, tracking or sign-in cookies, because there is nothing to sign in to and no ads. It also keeps no history of the ZIP codes you check: your browser fetches the forecast, the page shows the result, and nothing about your search is written to your device. The one thing the site can write is a short-lived technical flag in your browser's session storage, and only if the page's code fails to load, so it can reload once instead of looping."
+      "body": "The site sets no advertising, tracking or sign-in cookies, because there is nothing to sign in to and no ads. It also keeps no history of the ZIP codes you check: your browser fetches the forecast, the page shows the result, and nothing about your search is written to your device. The site counts anonymous usage through its own backend, aggregate numbers with no identifier. The one thing it can write in your browser is a short-lived technical flag in session storage, and only if the page's code fails to load, so it can reload once instead of looping."
     },
     {
       "id": "controlling-cookies",

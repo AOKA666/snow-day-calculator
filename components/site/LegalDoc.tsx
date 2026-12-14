@@ -20,8 +20,8 @@ export default function LegalDoc({
   const faq = content.faq ?? [];
   return (
     <>
-      <SkipLink />
-      <SiteHeader route={route} />
+      <SkipLink config={siteConfig} />
+      <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
         <Section id="doc-title" title={content.h1} level={1} lead={content.heroText} />
         {(content.sections ?? []).map((section) => (
@@ -43,7 +43,7 @@ export default function LegalDoc({
           </Section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -21,8 +21,8 @@ export default function ContactPage({
   const afterForm = sections.slice(2);
   return (
     <>
-      <SkipLink />
-      <SiteHeader route={route} />
+      <SkipLink config={siteConfig} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <Section id="contact-title" title={content.h1} level={1} lead={content.heroText} />
         <Section
@@ -47,7 +47,7 @@ export default function ContactPage({
           </Section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

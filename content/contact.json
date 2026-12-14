@@ -25,7 +25,8 @@
     {
       "id": "suggestions-and-questions",
       "title": "Suggestions and questions",
-      "body": "Missing features, factor weightings that feel off, a question about how the estimate is built, or a note about how your district plans its school district policy and makeup days: all of it is welcome in the same form. Say what you were trying to do and what you expected the tool to show."
+      "body": "Missing features, factor weightings that feel off, a question about how the estimate is built, or a note about how your district plans its school district policy and makeup days: all of it is welcome in the same form. The form asks for an email address so a reply can reach you and a message box for what you saw; a name is optional.",
+      "items": []
     },
     {
       "id": "what-this-site-cannot-help-with",
@@ -35,7 +36,7 @@
     {
       "id": "privacy-and-data-requests",
       "title": "Privacy requests",
-      "body": "To ask what is kept from a message you sent, or to have a message deleted, send the request through the same form with the date you wrote. The data pages describe what the site keeps: nothing from calculator use, only contact-form messages."
+      "body": "To ask what is kept from a message you sent, or to have a message deleted, send the request through the same form with the date you wrote. The data pages describe what the site keeps from calculator use: contact-form messages and an anonymous summary of each check, nothing that identifies you."
     }
   ],
   "schema": {

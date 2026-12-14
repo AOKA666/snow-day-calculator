@@ -159,8 +159,8 @@ export default function HomePage({
   const faq = content.faq ?? [];
   return (
     <>
-      <SkipLink />
-      <SiteHeader route={route} />
+      <SkipLink config={siteConfig} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
           <SnowDayTool strings={strings} />
@@ -180,7 +180,7 @@ export default function HomePage({
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

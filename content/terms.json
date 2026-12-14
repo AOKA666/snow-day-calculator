@@ -14,7 +14,7 @@
     {
       "id": "what-the-tool-is",
       "title": "What the tool is",
-      "body": "The Snow Day Calculator is a snow day predictor. For a US ZIP code it reads the National Weather Service forecast and estimates the chance schools close tomorrow, shown as a probability with a breakdown of the factors behind it.",
+      "body": "The Snow Day Calculator is a snow day predictor. For a US ZIP code it reads the National Weather Service forecast and estimates the chance schools close tomorrow, shown as a probability with a breakdown of the factors behind it, and repeats the estimate for the next school days the forecast can see.",
       "items": [
         {
           "title": "It is an estimate",

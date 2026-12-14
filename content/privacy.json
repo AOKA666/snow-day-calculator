@@ -44,11 +44,11 @@
     {
       "id": "third-parties",
       "title": "Third parties",
-      "body": "The forecast data comes from the National Weather Service at weather.gov, a US government service with its own privacy policy. This site runs no advertising and sells nothing, so it sets no advertising cookies and passes no data to ad networks.",
+      "body": "Two outside services answer your browser's requests while the calculator works: the National Weather Service at weather.gov, the US government's official forecast source, and a public zip-code lookup that turns your five digits into map coordinates so the forecast can be pinned to your area. Both see only the request your browser makes; the site's backend does not sit in that path. This site runs no advertising and sells nothing, so it sets no advertising cookies and passes no data to ad networks.",
       "items": [
         {
           "title": "Where the site runs",
-          "body": "The pages are served over HTTPS from a small hosting setup operated by the site's owner. It stores contact-form messages and nothing else about you."
+          "body": "The pages are served over HTTPS from a small hosting setup operated by the site's owner. It stores contact-form messages and an anonymous summary of each check, that a run happened and how it ended, and nothing else about you."
         }
       ]
     },
