@@ -1,0 +1,50 @@
+{
+  "title": "Contact – Snow Day Calculator",
+  "description": "Write to the Snow Day Calculator through the message form: report a result that looks wrong, suggest a feature, or ask about your data. Say what to include.",
+  "h1": "Contact",
+  "heroText": "The message form below reaches the site's owner directly. Most messages get a reply within a few days when you leave a way to reply.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "report-a-wrong-result",
+      "title": "A result that looks wrong",
+      "body": "This is the most useful message you can send. Calculator accuracy is checked against messages like yours, so include the numbers you saw.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The ZIP code you entered, the probability the tool showed, the forecast time printed with it, what you expected, and what your local forecast said: any winter storm warning, ice accumulation figure or snowfall forecast total for your area."
+        }
+      ]
+    },
+    {
+      "id": "suggestions-and-questions",
+      "title": "Suggestions and questions",
+      "body": "Missing features, factor weightings that feel off, a question about how the estimate is built, or a note about how your district plans its school district policy and makeup days: all of it is welcome in the same form. Say what you were trying to do and what you expected the tool to show."
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "This site cannot tell you whether a specific school is closed. It does not run any school district and does not see district decisions. For a closing announcement, call your district or check its own alerts; for safety during a storm, follow the National Weather Service and local officials."
+    },
+    {
+      "id": "privacy-and-data-requests",
+      "title": "Privacy requests",
+      "body": "To ask what is kept from a message you sent, or to have a message deleted, send the request through the same form with the date you wrote. The data pages describe what the site keeps: nothing from calculator use, only contact-form messages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Snow Day Calculator"
+    }
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "title": "Snow Day Calculator – Will School Be Closed Tomorrow?",
+  "description": "Enter your zip code and get a snow day percentage for tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown you can check.",
+  "h1": "Snow Day Calculator",
+  "heroText": "Type in a US zip code and this snow day calculator shows the chance schools close tomorrow, as one percentage with a factor breakdown underneath. The forecast comes straight from the National Weather Service, the math runs in your browser, and no account is needed. Check the number tonight and refresh it in the morning as the forecast firms up.",
+  "ctas": [
+    {
+      "label": "Check my school's odds",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Run the calculator again",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-number-means",
+      "title": "What the number means",
+      "body": "The percentage is an estimate of how likely schools in your area cancel classes for weather tomorrow, not a guarantee. It is built from five things the forecast describes, and the breakdown under the result shows how much each one pushes your snow day percentage up or down.",
+      "items": [
+        {
+          "title": "Snowfall amount",
+          "body": "How many inches the forecast expects. A dusting rarely closes school; six inches or more in a district that owns few plows often does."
+        },
+        {
+          "title": "Storm timing",
+          "body": "When the snow arrives matters as much as how much. Snow during the morning commute is far more disruptive than the same storm overnight."
+        },
+        {
+          "title": "Temperature",
+          "body": "Colder air keeps snow on roads and makes salt less effective. A wet 34°F storm is easier to clear than a dry 12°F one."
+        },
+        {
+          "title": "Ice accumulation",
+          "body": "Even a thin glaze of freezing rain can close school when heavier snow would not, because ice is harder to clear and more dangerous to drive on."
+        },
+        {
+          "title": "Wind",
+          "body": "Strong wind blows snow back onto plowed roads, cuts visibility, and in rural areas can delay buses on open routes."
+        }
+      ],
+      "table": {
+        "caption": "What goes into tomorrow's forecast-based odds",
+        "columns": [
+          "Factor",
+          "What it measures",
+          "Why it moves the number"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Snowfall",
+              "Forecast inches for your area",
+              "The headline trigger in most districts"
+            ],
+            "status": "working",
+            "recordKey": "factor-snowfall",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Timing",
+              "Hours the storm overlaps the school day",
+              "Same inches, bigger disruption"
+            ],
+            "status": "working",
+            "recordKey": "factor-timing",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Temperature",
+              "How cold the air stays during and after",
+              "Cold snow sticks; warm snow clears"
+            ],
+            "status": "working",
+            "recordKey": "factor-temperature",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Ice",
+              "Freezing rain and glaze expected",
+              "Small amounts close roads fast"
+            ],
+            "status": "working",
+            "recordKey": "factor-ice",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Wind",
+              "Gusts during the storm window",
+              "Drifts, low visibility, rural bus risk"
+            ],
+            "status": "working",
+            "recordKey": "factor-wind",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, all of them on this page, with nothing to install and nothing to sign up for.",
+      "steps": [
+        {
+          "title": "Enter your zip code",
+          "body": "The zip code pins the forecast to your exact area, so two districts ten miles apart can get different answers from the same storm."
+        },
+        {
+          "title": "The live forecast is fetched",
+          "body": "Your browser pulls the current point forecast for your location from the National Weather Service's public API, which publishes forecasts for every US zip code without a key. The result shows the forecast time it was built from."
+        },
+        {
+          "title": "The percentage is computed on your device",
+          "body": "A transparent model weighs snowfall, timing, temperature, ice and wind into one number. No personal data leaves your browser to do this."
+        },
+        {
+          "title": "Refresh as the storm gets closer",
+          "body": "Forecasts change, sometimes several times on the night before a storm. Run the zip code again and the snow day percentage updates with the newest forecast."
+        }
+      ]
+    },
+    {
+      "id": "forecast-source",
+      "title": "Where the data comes from",
+      "body": "Every calculation starts from the National Weather Service, the US government agency that publishes official forecasts for the whole country. You can read its [public forecast API documentation](https://www.weather.gov/documentation/services-web-api) yourself. When a winter storm warning is in effect for your county, that signal shows up in the same forecast this tool reads, hours before your district posts a decision.",
+      "table": {
+        "caption": "Reading the result against the forecast",
+        "columns": [
+          "You see",
+          "It means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "80–100%",
+              "Weather strongly favors a day off; districts in this range close most of the time"
+            ],
+            "status": "working",
+            "recordKey": "band-90",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "50–79%",
+              "A genuine coin flip that hinges on storm timing and road treatment"
+            ],
+            "status": "working",
+            "recordKey": "band-60",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "20–49%",
+              "Disruption expected, but most districts usually hold classes"
+            ],
+            "status": "working",
+            "recordKey": "band-30",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "0–19%",
+              "Little or no weather impact forecast for the school day"
+            ],
+            "status": "working",
+            "recordKey": "band-10",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "when-to-check",
+      "title": "When to check school closings tomorrow",
+      "body": "The night before a storm is when forecasts are still moving, so the number you see at 9 p.m. can differ from the one at 6 a.m. Check once in the evening to plan homework and rides, then again in the morning after the overnight forecast runs. The final call always belongs to your school district, which weighs road conditions and its own calendar of makeup days on top of the weather. If a result looks badly off from what your district actually decided, [tell us what you saw](/contact/) so the model notes can improve.",
+      "steps": [
+        {
+          "title": "The evening before",
+          "body": "Snow day calculator searches peak the night before a storm, and for good reason: this is when you set the alarm and the expectations at home. Treat an early number as a first draft."
+        },
+        {
+          "title": "Early morning",
+          "body": "Overnight model runs have the freshest radar and temperature data. A probability that held high overnight is much more reliable than one that climbed in the last hour."
+        },
+        {
+          "title": "After the decision",
+          "body": "If school closes, that day usually has to be made up later in the year. Your district's calendar decides when, and repeated closures can push makeup days to the end of the term."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Check tomorrow's odds now",
+      "body": "Forecasts move all night, so run your zip code again before bed and once more in the morning."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is this snow day calculator?",
+      "answer": "It is an estimate, not a promise. The percentage reads the same official forecast your district's staff read, then applies a model for how that weather usually affects schools. When the forecast is right, the number is a good guide; when a storm shifts 50 miles overnight, any forecast-based estimate shifts with it. That is why the result shows its forecast time and rewards a morning refresh."
+    },
+    {
+      "question": "Does it work outside the United States?",
+      "answer": "No. The forecast data comes from the National Weather Service, which covers US zip codes only. Students and parents in Canada or elsewhere can use the same idea with their local weather agency's forecast, but this tool cannot compute their percentage today."
+    },
+    {
+      "question": "Do I need an account, and what happens to my zip code?",
+      "answer": "No account, sign-in or download is involved. The forecast request and the calculation both happen in your browser; your searches are not stored on a server by this site. The details of what the site does and does not keep are in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Why did my percentage change since last night?",
+      "answer": "Because the forecast changed. The percentage is recomputed from the newest National Weather Service data every time you run a zip code, so a storm that slows down, warms up or shifts its timing moves the number. Checking again in the morning gives you the most current picture of school closings tomorrow."
+    },
+    {
+      "question": "Can a school close on a low percentage, or stay open on a high one?",
+      "answer": "Yes, and it is not a mistake. The number estimates the weather's pull; your superintendent decides, weighing plow progress, rural bus routes, and how many makeup days the calendar can absorb. A district that has already burned its snow days may hold school on snow a neighboring district closes on."
+    },
+    {
+      "question": "What if the result seems wrong for my area?",
+      "answer": "Tell us. Include the zip code, the date, the percentage you saw and what your district actually did, through the form on the [contact page](/contact/). Reports like that are the most useful signal for tuning the model between winters."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Snow Day Calculator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Enter a US zip code to get the chance schools close tomorrow, computed in your browser from the live National Weather Service forecast with a factor breakdown for snowfall, timing, temperature, ice and wind.",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is this snow day calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is an estimate, not a promise. The percentage reads the same official forecast your district's staff read, then applies a model for how that weather usually affects schools. When the forecast is right, the number is a good guide; when a storm shifts 50 miles overnight, any forecast-based estimate shifts with it. That is why the result shows its forecast time and rewards a morning refresh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work outside the United States?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The forecast data comes from the National Weather Service, which covers US zip codes only. Students and parents in Canada or elsewhere can use the same idea with their local weather agency's forecast, but this tool cannot compute their percentage today."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account, and what happens to my zip code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No account, sign-in or download is involved. The forecast request and the calculation both happen in your browser; your searches are not stored on a server by this site. The details of what the site does and does not keep are in the privacy policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my percentage change since last night?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the forecast changed. The percentage is recomputed from the newest National Weather Service data every time you run a zip code, so a storm that slows down, warms up or shifts its timing moves the number. Checking again in the morning gives you the most current picture of school closings tomorrow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a school close on a low percentage, or stay open on a high one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and it is not a mistake. The number estimates the weather's pull; your superintendent decides, weighing plow progress, rural bus routes, and how many makeup days the calendar can absorb. A district that has already burned its snow days may hold school on snow a neighboring district closes on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the result seems wrong for my area?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us. Include the zip code, the date, the percentage you saw and what your district actually did, through the form on the contact page. Reports like that are the most useful signal for tuning the model between winters."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

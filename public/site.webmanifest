@@ -1,0 +1,16 @@
+{
+  "name": "Snow Day Calculator",
+  "short_name": "Snow Day Calculator",
+  "description": "Instant snow day chance for your ZIP code, with a clear breakdown of snowfall, timing and temperature from the latest National Weather Service forecast.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1b2b3c",
+  "theme_color": "#1b2b3c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

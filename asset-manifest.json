@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/factor-snowfall.svg",
+    "/images/entities/factor-timing.svg",
+    "/images/entities/factor-temperature.svg",
+    "/images/entities/factor-ice.svg",
+    "/images/entities/factor-wind.svg",
+    "/images/entities/band-90.svg",
+    "/images/entities/band-60.svg",
+    "/images/entities/band-30.svg",
+    "/images/entities/band-10.svg"
+  ],
+  "missing": []
+}

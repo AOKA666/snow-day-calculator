@@ -1,0 +1,76 @@
+{
+  "title": "Privacy Policy – Snow Day Calculator",
+  "description": "How the Snow Day Calculator handles your data: the tool runs in your browser, the forecast comes from the National Weather Service, and no account is needed.",
+  "h1": "Privacy Policy",
+  "heroText": "This page explains what the Snow Day Calculator collects, what it does not, and what happens to a message you send through the contact form. It covers this site only.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-collects",
+      "title": "What this site collects",
+      "body": "The calculator keeps no server-side record of the forecasts you check. The work happens on your device, in your browser.",
+      "items": [
+        {
+          "title": "Your ZIP code",
+          "body": "It stays in your browser. The chance of a snow day is computed on your own device, and recent ZIP codes are kept only in your browser's local storage so you can recheck them."
+        },
+        {
+          "title": "The forecast",
+          "body": "Your browser fetches the snowfall forecast for your ZIP code directly from the National Weather Service. The site's servers do not sit between you and that request."
+        },
+        {
+          "title": "No accounts",
+          "body": "The site has no sign-up, no sign-in and no password. There is no profile to create and nothing to delete on that front."
+        }
+      ]
+    },
+    {
+      "id": "messages-you-send",
+      "title": "Messages you send",
+      "body": "When you write through the form on the contact page, the message is kept on the site's own backend so the owner can read and answer it. Include the details the form asks for so your message can be acted on, and it is kept only as long as it takes to handle.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "For a result that looks wrong: the ZIP code, the probability shown, the forecast time, and what you expected. For anything else, a return address if you want a reply."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "The forecast data comes from the National Weather Service at weather.gov, a US government service with its own privacy policy. This site runs no advertising and sells nothing, so it sets no advertising cookies and passes no data to ad networks.",
+      "items": [
+        {
+          "title": "Where the site runs",
+          "body": "The pages are served over HTTPS from a small hosting setup operated by the site's owner. It stores contact-form messages and nothing else about you."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes to this policy",
+      "body": "If the site's data handling changes, this page is updated and the change is described here. Questions about this policy go through the contact form; the privacy page for cookies is linked below.",
+      "items": [
+        {
+          "title": "Related pages",
+          "body": "The cookies page lists what this site sets in your browser, and the terms of service govern your use of the snow day predictor."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Snow Day Calculator"
+    }
+  }
+}
