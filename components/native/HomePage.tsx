@@ -1,8 +1,4 @@
-// The home page: the tool first, one compact line above it, then the approved
-// sections in their approved order — what the number means (with the factor
-// table), how it works, where the data comes from (the verdict bands as
-// snow-gauge rows), when to check — then the questions, and one action that
-// says the tool's own verb and lands back on the tool.
+// Keep the estimate and timing visible, with supporting detail in Common questions.
 import "../../app/globals.css";
 import { HeroTool, Section, Points, Closing, Faq, inline } from "@/components/Layout";
 import { SkipLink, SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -99,60 +95,40 @@ function points(items: Array<{ title?: string; body?: string }>) {
   return items.map((item) => ({ title: item.title, text: item.body ?? "" }));
 }
 
+const readingIds = new Set([
+  "how-it-works", "forecast-source", "accuracy-honest", "why-flips",
+  "can-and-cannot", "reading-overnight", "verdict-plain",
+]);
+
 function renderSection(section: PageSection, strings: Strings) {
-  if (section.id === "what-the-number-means") {
-    return (
-      <Section key={section.id} id={section.id} title={section.title}>
-        {inline(section.body)}
-        {section.items?.length ? <Points items={points(section.items)} /> : null}
-        {section.table ? <FactorTableCard table={section.table} strings={strings} /> : null}
-      </Section>
-    );
-  }
-  if (section.id === "how-it-works") {
-    return (
-      <Section
-        key={section.id}
-        id={section.id}
-        title={section.title}
-        aside={section.steps?.length ? <Points items={points(section.steps)} ordered /> : undefined}
-      >
-        {inline(section.body)}
-      </Section>
-    );
-  }
-  if (section.id === "forecast-source") {
-    return (
-      <Section
-        key={section.id}
-        id={section.id}
-        title={section.title}
-        aside={section.table ? <BandsAside table={section.table} /> : undefined}
-      >
-        {inline(section.body)}
-      </Section>
-    );
-  }
-  if (section.id === "when-to-check") {
-    return (
-      <Section key={section.id} id={section.id} title={section.title}>
-        {inline(section.body)}
-        {section.steps?.length ? <Points items={points(section.steps)} ordered /> : null}
-      </Section>
-    );
-  }
-  // Generic sections render like the named ones: body first, then whatever
-  // landing material the copy carries (points, ordered steps, a table).
+  if (readingIds.has(section.id)) return null;
   return (
     <Section key={section.id} id={section.id} title={section.title}>
-      {section.id === "accuracy-honest" && updated ? (
-        <p className="ss-table-checked">Last updated <time dateTime={updated}>{formatDate(updated)}</time></p>
-      ) : null}
       {inline(section.body)}
       {section.items?.length ? <Points items={points(section.items)} /> : null}
       {section.steps?.length ? <Points items={points(section.steps)} ordered /> : null}
       {section.table ? <FactorTableCard table={section.table} strings={strings} /> : null}
+      {section.id === "what-the-number-means" ? <a href="#faq">{strings.faqTitle}</a> : null}
     </Section>
+  );
+}
+
+function ReadingDetail({ section, strings }: { section: PageSection; strings: Strings }) {
+  return (
+    <details id={section.id} className="ss-faq-item">
+      <summary>{section.title}</summary>
+      <div className="ss-faq-answer">
+        {section.id === "accuracy-honest" && updated ? (
+          <p className="ss-table-checked">Last updated <time dateTime={updated}>{formatDate(updated)}</time></p>
+        ) : null}
+        <p>{inline(section.body)}</p>
+        {section.steps?.length ? <Points items={points(section.steps)} ordered /> : null}
+        {section.table ? (
+          section.id === "forecast-source" ? <BandsAside table={section.table} /> :
+            <FactorTableCard table={section.table} strings={strings} />
+        ) : null}
+      </div>
+    </details>
   );
 }
 
@@ -165,6 +141,7 @@ export default function HomePage({
 }) {
   const strings = uiStringsFor(siteConfig.language);
   const withClosing = content as PageContent & { closing?: { title: string; body: string } };
+  const reading = content.sections.filter(section => readingIds.has(section.id));
   const faq = content.faq ?? [];
   return (
     <>
@@ -175,8 +152,13 @@ export default function HomePage({
           <SnowDayTool strings={strings} />
         </HeroTool>
         {(content.sections ?? []).map((section) => renderSection(section, strings))}
-        {faq.length ? (
+        {faq.length || reading.length ? (
           <Section id="faq" title={strings.faqTitle}>
+            {reading.length ? (
+              <div className="ss-faq">
+                {reading.map(section => <ReadingDetail key={section.id} section={section} strings={strings} />)}
+              </div>
+            ) : null}
             <Faq items={faq} />
           </Section>
         ) : null}
@@ -185,7 +167,7 @@ export default function HomePage({
           title={withClosing.closing?.title ?? strings.closingTitle}
           line={withClosing.closing?.body ?? strings.closingLine}
           action={
-            <a href="#snow-day-tool">{strings.toolClosingAction}</a>
+            <a href="#snow-day-tool">{strings.primaryNotReady}</a>
           }
         />
       </main>
