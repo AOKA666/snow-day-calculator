@@ -16,6 +16,7 @@ type Strings = ReturnType<typeof uiStringsFor>;
 type PageSection = PageContent["sections"][number];
 type SectionTable = NonNullable<PageSection["table"]>;
 
+const updated = siteConfig.routes.find((route) => route.path === "/")?.lastModified;
 const MARKS = entityMarks as Record<string, string>;
 
 function formatDate(at: string): string {
@@ -140,9 +141,17 @@ function renderSection(section: PageSection, strings: Strings) {
       </Section>
     );
   }
+  // Generic sections render like the named ones: body first, then whatever
+  // landing material the copy carries (points, ordered steps, a table).
   return (
     <Section key={section.id} id={section.id} title={section.title}>
+      {section.id === "accuracy-honest" && updated ? (
+        <p className="ss-table-checked">Last updated <time dateTime={updated}>{formatDate(updated)}</time></p>
+      ) : null}
       {inline(section.body)}
+      {section.items?.length ? <Points items={points(section.items)} /> : null}
+      {section.steps?.length ? <Points items={points(section.steps)} ordered /> : null}
+      {section.table ? <FactorTableCard table={section.table} strings={strings} /> : null}
     </Section>
   );
 }

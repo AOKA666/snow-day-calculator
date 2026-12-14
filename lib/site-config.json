@@ -1044,5 +1044,8 @@
       ]
     }
   ],
-  "footerNote": "Snow Day Calculator is an independent site and is not affiliated with the National Weather Service. Chances are estimates to help you plan — the school district makes the call."
+  "footerNote": "Snow Day Calculator is an independent site and is not affiliated with the National Weather Service. Chances are estimates to help you plan — the school district makes the call.",
+  "analyticsTags": {
+    "ga4": "G-5FX8FFT9MD"
+  }
 }
