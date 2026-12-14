@@ -196,6 +196,78 @@
           "body": "Say so through the [form on the contact page](/contact/): the zip code, the percentage you saw and what your district actually did. Those reports are what tune the model between winters."
         }
       ]
+    },
+    {
+      "id": "accuracy-honest",
+      "title": "How accurate is this number, honestly",
+      "body": "A result of 85% means the snow day calculator leans toward a closure. It doesn’t mean the calculator has been right 85% of the time. Measuring accuracy would take a record of predictions matched to actual district decisions. The percentage you see here comes from the forecast for your ZIP code instead."
+    },
+    {
+      "id": "why-flips",
+      "title": "Why a prediction can flip overnight (and why ours shows its factors)",
+      "body": "Suppose the forecast still calls for three inches of snow, but now most of it falls during the morning bus pickup instead of before dawn. The snowfall total hasn’t changed, yet the timing score can rise enough to change the verdict. The five gauges let you see that difference.",
+      "steps": [
+        {
+          "title": "Snowfall and timing",
+          "body": "The calculator weighs the amount of snow and how much of the precipitation overlaps the morning commute, from 5:30 to 10 a.m. local time."
+        },
+        {
+          "title": "Ice, temperature and wind",
+          "body": "Look at these gauges separately. A change in forecast ice accumulation, the lowest temperature or the strongest wind can affect the estimate even when the snow total holds steady."
+        }
+      ]
+    },
+    {
+      "id": "can-and-cannot",
+      "title": "What the number can and cannot tell you",
+      "body": "The National Weather Service supplies live forecast data for your ZIP code. The snow day calculator uses those data to estimate the chance of a closure.",
+      "table": {
+        "caption": "Reading your ZIP code result",
+        "columns": [
+          "What the result shows",
+          "What it cannot tell you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "How likely a closure looks based on the weather",
+              "Whether your district has decided to close"
+            ]
+          },
+          {
+            "cells": [
+              "Which of the five weather factors score highest",
+              "Whether crews have cleared your bus route"
+            ]
+          },
+          {
+            "cells": [
+              "When the forecast was issued",
+              "Exactly how much snow will fall at your stop"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading-overnight",
+      "title": "How to read tonight's number against tomorrow morning's forecast",
+      "body": "Check the date first. The snow day calculator always looks ahead to tomorrow in the ZIP code’s local time. After midnight, a new calculation covers a different day.",
+      "steps": [
+        {
+          "title": "Tonight",
+          "body": "Enter your ZIP code on this page. Note the forecast time, the percentage and which factors stand out. If you check again before midnight, compare the gauges for the same morning."
+        },
+        {
+          "title": "Tomorrow morning",
+          "body": "For today’s commute, check the latest local forecast on [weather.gov](https://www.weather.gov/). Is snow still expected during pickup? Compare that timing with what you saw last night, then check your district’s announcement."
+        }
+      ]
+    },
+    {
+      "id": "verdict-plain",
+      "title": "The verdict: we answer \"will school close?\" in plain words",
+      "body": "At 80% or higher, the snow day calculator leans yes: “A snow day is very likely.” Below 50%, it leans no, though the 20–49% range flags possible delays. From 50% to 79%, the verdict calls it a coin flip. The sentence translates the percentage into plain words. Only your district can confirm a closure."
     }
   ],
   "faq": [
