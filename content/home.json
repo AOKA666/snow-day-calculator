@@ -181,11 +181,11 @@
     {
       "id": "when-to-check",
       "title": "When to check school closings tomorrow",
-      "body": "The most useful check is the one closest to the decision. A result worth trusting comes from the newest forecast, so run it the night before and again early in the morning, and treat the second run as the one that matters. If a result looks wrong for your area, say so through the [form on the contact page](/contact/).",
+      "body": "The most useful check is the one closest to the decision. A result worth trusting comes from the newest forecast, so run it the night before and again early in the morning, and treat the second run as the one that matters.",
       "steps": [
         {
           "title": "The night before",
-          "body": "Run your zip code once the evening forecast is out. A number sitting in the 50–79% band is a genuine coin flip, and the morning forecast update usually decides it."
+          "body": "A number sitting in the 50–79% band is a genuine coin flip, and the morning forecast update usually decides it."
         },
         {
           "title": "Early in the morning",
@@ -196,11 +196,6 @@
           "body": "Say so through the [form on the contact page](/contact/): the zip code, the percentage you saw and what your district actually did. Those reports are what tune the model between winters."
         }
       ]
-    },
-    {
-      "id": "closing",
-      "title": "Check tomorrow's odds now",
-      "body": "Forecasts move all night, so run your zip code again before bed and once more in the morning."
     }
   ],
   "faq": [
