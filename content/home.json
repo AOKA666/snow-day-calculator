@@ -2,7 +2,7 @@
   "title": "Snow Day Calculator – Will School Be Closed Tomorrow?",
   "description": "Enter your zip code and get a snow day percentage for tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown you can check.",
   "h1": "Snow Day Calculator",
-  "heroText": "Type in a US zip code and this snow day calculator shows the chance schools close tomorrow, as one percentage with a factor breakdown underneath. The forecast comes straight from the National Weather Service, the math runs in your browser, and no account is needed. Check the number tonight and refresh it in the morning as the forecast firms up.",
+  "heroText": "Type in a US zip code and this snow day calculator shows the chance schools close tomorrow, as one percentage with a factor breakdown underneath. The forecast comes from the National Weather Service, the math runs in your browser, and no account is needed. Check the number tonight and refresh it in the morning as the forecast firms up.",
   "ctas": [
     {
       "label": "Check my school's odds",
@@ -115,11 +115,11 @@
         },
         {
           "title": "The live forecast is fetched",
-          "body": "Your browser pulls the current point forecast for your location from the National Weather Service's public API, which publishes forecasts for every US zip code without a key. The result shows the forecast time it was built from."
+          "body": "The forecast is pulled from the National Weather Service's public API, which publishes forecasts for every US zip code without a key; the request is relayed through this site's server, which keeps no record of the search. The result shows the forecast time it was built from."
         },
         {
           "title": "The percentage is computed on your device",
-          "body": "A transparent model weighs snowfall, timing, temperature, ice and wind into one percentage and a verdict sentence, then repeats the estimate for the next school days the forecast can see. No personal data leaves your browser to do this."
+          "body": "A transparent model weighs snowfall, timing, temperature, ice and wind into one percentage and a verdict sentence, then repeats the estimate for the next school days the forecast can see. The percentage is computed on your device, and your ZIP code is kept nowhere."
         },
         {
           "title": "Refresh as the storm gets closer",
@@ -214,7 +214,7 @@
     },
     {
       "question": "Do I need an account, and what happens to my zip code?",
-      "answer": "No account, sign-in or download is involved. The forecast request and the calculation both happen in your browser; your searches are not stored on a server by this site. The details of what the site does and does not keep are in the privacy policy."
+      "answer": "No account, sign-in or download is involved. The percentage is computed in your browser, and the forecast is read from the National Weather Service through this site's server, which keeps no record; your searches are not stored. The details of what the site does and does not keep are in the privacy policy."
     },
     {
       "question": "Why did my percentage change since last night?",
@@ -237,7 +237,7 @@
         "name": "Snow Day Calculator",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any modern web browser",
-        "description": "Enter a US zip code to get the chance schools close tomorrow, computed in your browser from the live National Weather Service forecast with a factor breakdown for snowfall, timing, temperature, ice and wind.",
+        "description": "Enter a US zip code to get the chance schools close tomorrow, computed from the live National Weather Service forecast with a factor breakdown for snowfall, timing, temperature, ice and wind.",
         "url": "https://site.example/",
         "offers": {
           "@type": "Offer",
@@ -269,7 +269,7 @@
             "name": "Do I need an account, and what happens to my zip code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No account, sign-in or download is involved. The forecast request and the calculation both happen in your browser; your searches are not stored on a server by this site. The details of what the site does and does not keep are in the privacy policy."
+              "text": "No account, sign-in or download is involved. The percentage is computed in your browser, and the forecast is read from the National Weather Service through this site's server, which keeps no record; your searches are not stored. The details of what the site does and does not keep are in the privacy policy."
             }
           },
           {

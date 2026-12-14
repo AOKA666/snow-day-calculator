@@ -162,7 +162,9 @@ export function cacheControlFor(pathname, status) {
 // payment endpoint exists here and the event sink refuses the payment
 // platform's reserved names. GET on an /api/ path is a visitor opening a
 // backend address in a browser: it answers with a redirect to a page, never
-// raw JSON or an error body. Rate limiting keeps a per-visitor window in
+// raw JSON or an error body — the one exception is the snow day tool's
+// forecast relay below, whose addresses are endpoints by design. Rate
+// limiting keeps a per-visitor window in
 // isolate memory only; nothing identifying is persisted for aggregate events.
 const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 const rateBuckets = new Map();
@@ -176,9 +178,15 @@ function apiHeaders(extra) {
   };
 }
 
-function apiJson(status, body) {
-  return new Response(JSON.stringify(body ?? { ok: true }), { status, headers: apiHeaders({ "Content-Type": "application/json; charset=utf-8" }) });
+function apiJson(status, body, extra) {
+  return new Response(JSON.stringify(body ?? { ok: true }), { status, headers: apiHeaders({ "Content-Type": "application/json; charset=utf-8", ...extra }) });
 }
+
+// Marks every forecast-relay answer (404s included) so the client can tell a
+// relay that exists and speaks for the upstream (a 404 means "not found") from
+// a static export where the /api route is simply not served — there the client
+// reads the public services directly.
+const RELAY_MARK = { "x-shipsite-relay": "forecast" };
 
 function rateLimited(visitorKey, now = Date.now(), windowMs = 60000, max = 240) {
   const cutoff = now - windowMs;
@@ -201,9 +209,51 @@ function hexId(prefix) {
   return prefix + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// ── Forecast relay: the snow day tool reads the National Weather Service's
+// public forecast, located by ZIP. Some visitors' browsers (QA's real-use
+// browser among them) cannot reach third-party origins at run time, so the
+// client asks this site's own /api/weather addresses and this worker forwards
+// each one to its one upstream host. The allow-list below admits only those
+// forecast paths — it is never an open proxy — and answers carry no-store
+// except a two-minute public cache on success. Upstream failures surface as
+// 502 so the client can show its retry message, and an upstream 404 stays a
+// 404 so the client can say the ZIP was not found.
+const FORECAST_ROUTES = [
+  { pattern: /^\/api\/weather\/zip\/(\d{5})$/, upstream: (m) => `https://api.zippopotam.us/us/${m[1]}` },
+  { pattern: /^\/api\/weather\/nws\/points\/(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)$/, upstream: (m) => `https://api.weather.gov/points/${m[1]},${m[2]}` },
+  { pattern: /^\/api\/weather\/nws\/gridpoints\/([A-Za-z]{3,4})\/(\d{1,4}),(\d{1,4})$/, upstream: (m) => `https://api.weather.gov/gridpoints/${m[1].toUpperCase()}/${m[2]},${m[3]}` },
+];
+
+async function relayForecast(request, url) {
+  const path = url.pathname.replace(/\/+$/, "");
+  if (request.method !== "GET") return apiJson(405, { ok: false, error: "method_not_allowed" }, RELAY_MARK);
+  const route = FORECAST_ROUTES.find((candidate) => candidate.pattern.test(path));
+  if (!route) return apiJson(404, { ok: false, error: "unknown_endpoint" }, RELAY_MARK);
+  if (rateLimited(visitorKeyOf(request), Date.now(), 60000, 60)) return apiJson(429, { ok: false, error: "rate_limited" }, RELAY_MARK);
+  try {
+    // api.weather.gov asks callers to identify themselves; this describes the
+    // site without carrying a visitor's data.
+    const upstream = await fetch(route.upstream(path.match(route.pattern)), {
+      headers: { Accept: "application/geo+json, application/json;q=0.9", "User-Agent": "(snow-day-calculator; contact via the site's contact form)" },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (upstream.status >= 500) return apiJson(502, { ok: false, error: "upstream_unavailable" }, RELAY_MARK);
+    const body = upstream.status === 204 ? null : await upstream.text();
+    const headers = apiHeaders({
+      "Content-Type": upstream.headers.get("Content-Type") ?? "application/json; charset=utf-8",
+      ...(upstream.ok ? { "Cache-Control": "public, max-age=120" } : {}),
+    });
+    return new Response(body, { status: upstream.status, headers: { ...headers, ...RELAY_MARK } });
+  } catch (error) {
+    console.warn(`forecast-relay-error:${url.pathname}:${error?.message ?? error}`);
+    return apiJson(502, { ok: false, error: "upstream_unavailable" }, RELAY_MARK);
+  }
+}
+
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/api";
+  if (path.startsWith("/api/weather/")) return relayForecast(request, url);
   if (request.method !== "POST") {
     const dest = path === "/api/_site/contact" ? "/contact/" : "/";
     return Response.redirect(new URL(dest, url.origin).toString(), 302);

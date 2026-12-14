@@ -14,7 +14,7 @@ const en: Record<string, string> = {
   toolLabel: "Snow day chance tool",
   zipLabel: "ZIP code",
   zipPlaceholder: "e.g. 14201",
-  zipHint: "Your browser reads the live National Weather Service forecast; nothing is stored.",
+  zipHint: "Nothing is stored: your ZIP is used once and kept nowhere.",
   tryExample: "Try Buffalo, NY",
   exampleZip: "14201",
   primaryNotReady: "Enter a ZIP code",
@@ -73,7 +73,7 @@ const en: Record<string, string> = {
   closingLine: "One ZIP code, one number, every factor shown — the answer lands before the bus does.",
   // The legal pages' way back to the tool
   toolClosingTitle: "Check tomorrow's chance",
-  toolClosingLine: "The calculator is free, needs only a ZIP code and runs entirely in your browser.",
+  toolClosingLine: "The calculator is free, needs only a ZIP code and computes the result on your device.",
   toolClosingAction: "Check tomorrow's odds",
   // The contact form
   formLabel: "Send a report or a question",

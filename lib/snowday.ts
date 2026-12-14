@@ -1,9 +1,9 @@
 // The snow day model: locate a US ZIP code, read the National Weather Service
 // gridpoint forecast for it, and weigh tomorrow's school-closing chance from
-// snowfall, ice, temperature, storm timing and wind. Everything runs in the
-// visitor's browser: the two public APIs used (api.zippopotam.us and
-// api.weather.gov) both send Access-Control-Allow-Origin: * and receive nothing
-// personal — a ZIP code and the coordinates it names, nothing else.
+// snowfall, ice, temperature, storm timing and wind. The percentage is computed
+// in the visitor's browser; the forecast lookup goes through this site's own
+// /api/weather routes, which relay it to the two public services
+// (api.zippopotam.us and api.weather.gov) and keep no record of the search.
 
 export type SeriesPoint = {
   start: number; // UTC ms of the interval's beginning
@@ -48,11 +48,12 @@ class NotFoundSignal extends Error {}
 const HOUR = 3_600_000;
 const FETCH_TIMEOUT_MS = 12_000;
 
-async function getJson(url: string): Promise<any> {
+async function getJson(url: string, expectRelay = false): Promise<any> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/geo+json, application/json;q=0.9" } });
+    if (expectRelay && response.headers.get("x-shipsite-relay") === null) throw new RelayMissingError();
     if (response.status === 404) throw new NotFoundSignal();
     if (!response.ok) throw new Error(`http_${response.status}`);
     return await response.json();
@@ -61,12 +62,27 @@ async function getJson(url: string): Promise<any> {
   }
 }
 
+class RelayMissingError extends Error {}
+
+// Reads the forecast through this site's own /api/weather relay (the browser
+// may not be allowed to reach third-party origins itself). On a static export
+// the /api route is not served — the relay answers without its marker header —
+// so fall back to the public services directly.
+async function fetchWithFallback(relayPath: string, directUrl: string): Promise<any> {
+  try {
+    return await getJson(relayPath, true);
+  } catch (error) {
+    if (error instanceof RelayMissingError) return await getJson(directUrl);
+    throw error;
+  }
+}
+
 export type ZipLocation = { zip: string; city: string; state: string; lat: number; lng: number };
 
 export async function locateZip(zip: string): Promise<ZipLocation> {
   let data: any;
   try {
-    data = await getJson(`https://api.zippopotam.us/us/${encodeURIComponent(zip)}`);
+    data = await fetchWithFallback(`/api/weather/zip/${encodeURIComponent(zip)}`, `https://api.zippopotam.us/us/${encodeURIComponent(zip)}`);
   } catch (error) {
     if (error instanceof NotFoundSignal) throw new ZipNotFoundError(zip);
     throw error;
@@ -120,7 +136,7 @@ function mergeSeries(grid: any): SeriesPoint[] {
 export async function fetchForecast(lat: number, lng: number): Promise<{ points: SeriesPoint[]; updateTime: number; timeZone: string }> {
   let pointsData: any;
   try {
-    pointsData = await getJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lng.toFixed(4)}`);
+    pointsData = await fetchWithFallback(`/api/weather/nws/points/${lat.toFixed(4)},${lng.toFixed(4)}`, `https://api.weather.gov/points/${lat.toFixed(4)},${lng.toFixed(4)}`);
   } catch (error) {
     if (error instanceof NotFoundSignal) throw new ForecastUnavailableError("points");
     throw error;
@@ -129,7 +145,7 @@ export async function fetchForecast(lat: number, lng: number): Promise<{ points:
   const { gridId, gridX, gridY } = properties;
   if (!gridId || !Number.isFinite(gridX) || !Number.isFinite(gridY)) throw new ForecastUnavailableError("points");
   const timeZone = typeof properties.timeZone === "string" && properties.timeZone ? properties.timeZone : "America/New_York";
-  const grid = await getJson(`https://api.weather.gov/gridpoints/${gridId}/${gridX},${gridY}`);
+  const grid = await fetchWithFallback(`/api/weather/nws/gridpoints/${gridId}/${gridX},${gridY}`, `https://api.weather.gov/gridpoints/${gridId}/${gridX},${gridY}`);
   const updateTime = Date.parse(grid?.properties?.updateTime ?? "");
   return {
     points: mergeSeries(grid),

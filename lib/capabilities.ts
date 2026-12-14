@@ -14,13 +14,13 @@ export const capabilityContracts: CapabilityContract[] = [
     id: "snow-day-chance",
     title: "Snow Day Chance",
     summary:
-      "Turn a US ZIP code into tomorrow's school-closure chance, computed from the National Weather Service forecast in the visitor's browser.",
+      "Turn a US ZIP code into tomorrow's school-closure chance, computed from the National Weather Service forecast.",
     operation: "predict",
     params: {},
     execution: "client",
-    privacy: "in-browser",
+    privacy: "upload-ephemeral",
     privacyNote:
-      "The tool calls the public weather and ZIP lookup APIs from the visitor's own browser; nothing about the check is uploaded to this site.",
+      "The percentage is computed in the visitor's browser. The ZIP code is used once: this site's server relays the request to the public api.zippopotam.us and api.weather.gov services to fetch the forecast, keeps no record of it, and nothing is stored.",
     inputs: [
       {
         id: "zip",
@@ -42,7 +42,7 @@ export const capabilityContracts: CapabilityContract[] = [
       { id: "zip-format", rule: "5 digits", message: "Enter a 5-digit ZIP code." },
     ],
     limits: {
-      notes: "One forecast read per check; the public APIs serve it from the browser.",
+      notes: "One forecast read per check, relayed through this site's server, which stores nothing.",
     },
     telemetry: ["task_start", "task_complete", "task_error"],
   },

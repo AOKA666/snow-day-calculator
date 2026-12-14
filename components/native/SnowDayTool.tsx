@@ -162,7 +162,9 @@ export default function SnowDayTool({ strings }: { strings: Strings }) {
           </div>
           {errorText ? (
             <p className="ss-error-line" role="alert" data-tool-error data-tool-output>
-              {errorText}
+              {error === "notfound"
+                ? formatMessage(strings.zipNotFound, { zip: zip.trim() })
+                : errorText}
             </p>
           ) : null}
         </form>

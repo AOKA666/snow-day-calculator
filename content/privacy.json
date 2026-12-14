@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy – Snow Day Calculator",
-  "description": "How the Snow Day Calculator handles your data: the tool runs in your browser, the forecast comes from the National Weather Service, and no account is needed.",
+  "description": "How the Snow Day Calculator handles your data: the percentage is computed in your browser, the forecast comes from the National Weather Service, and no account is needed.",
   "h1": "Privacy Policy",
   "heroText": "This page explains what the Snow Day Calculator collects, what it does not, and what happens to a message you send through the contact form. It covers this site only.",
   "ctas": [
@@ -14,11 +14,11 @@
     {
       "id": "what-the-site-collects",
       "title": "What this site collects",
-      "body": "The calculator keeps no server-side record of the forecasts you check. The work happens on your device, in your browser.",
+      "body": "The calculator keeps no record of the forecasts you check: the percentage is computed on your device, and the forecast lookup through the site's server writes nothing down.",
       "items": [
         {
           "title": "Your ZIP code",
-          "body": "It stays in your browser. The chance of a snow day is computed on your own device, and the site keeps no history of the ZIP codes you check: close the tab and the search is gone."
+          "body": "Your ZIP code is used once, to read the forecast, and kept nowhere. The chance of a snow day is computed on your own device, and the site keeps no history of the ZIP codes you check: close the tab and the search is gone."
         },
         {
           "title": "The forecast",
@@ -66,7 +66,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and how long it took) so errors can be debugged without keeping anyone's data. The calculator has no upload step at all: your ZIP code stays in your browser, and the forecast request goes from your browser straight to the National Weather Service."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and how long it took) so errors can be debugged without keeping anyone's data. The site stores nothing about the search: the forecast request is relayed by this site's server to the National Weather Service, which keeps no record, and the percentage is computed on your device."
     }
   ],
   "schema": {

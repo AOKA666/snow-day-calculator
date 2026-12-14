@@ -48,7 +48,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Snow Day Calculator",
-      "description": "How the Snow Day Calculator handles your data: the tool runs in your browser, the forecast comes from the National Weather Service, and no account is needed.",
+      "description": "How the Snow Day Calculator handles your data: the percentage is computed in your browser, the forecast comes from the National Weather Service, and no account is needed.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -808,21 +808,20 @@
         }
       ],
       "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The ZIP code is sent by the visitor's own browser to the public api.weather.gov service to fetch the forecast; no account, key or server of this site sits in between, and nothing is stored."
+      "privacy": "upload-ephemeral",
+      "privacyNote": "The percentage is computed in the visitor's browser. The ZIP code is used once: this site's server relays the request to the public api.zippopotam.us and api.weather.gov services to fetch the forecast, keeps no record of it, and nothing is stored."
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "For a US ZIP code, fetch the National Weather Service forecast in the visitor's browser and compute the chance schools close tomorrow, with the probability, a factor breakdown (snowfall, timing, temperature, ice, wind) and the forecast time."
+      "For a US ZIP code, fetch the National Weather Service forecast (relayed through this site's own server, which stores nothing) and compute the chance schools close tomorrow, with the probability, a factor breakdown (snowfall, timing, temperature, ice, wind) and the forecast time."
     ],
     "requiresAuth": false,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
