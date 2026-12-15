@@ -154,6 +154,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/states/",
+      "contentKey": "states",
+      "role": "guide",
+      "title": "Snow Days by State: Which US States Close School Most",
+      "description": "How many snow days US schools get, which states close most, how calamity-day and e-learning policies differ, and how to read your district's closure threshold.",
+      "index": true,
+      "navLabel": "Snow Days by State",
+      "lastModified": "2026-12-15",
+      "canonical": "/states/"
     }
   ],
   "nav": [
@@ -162,12 +173,57 @@
       "href": "/"
     },
     {
+      "label": "Snow Days by State",
+      "href": "/states/"
+    },
+    {
       "label": "Contact",
       "href": "/contact/"
     }
   ],
   "navGroups": [],
   "navMore": [],
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Snow Day Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Snow Days by State",
+          "href": "/states/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    },
+    {
+      "title": "Reach us",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
   "design": {
     "background": "#1b2b3c",
     "surface": "#f5f8fb",
@@ -1007,45 +1063,12 @@
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Tool",
-      "links": [
-        {
-          "label": "Snow Day Calculator",
-          "href": "/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    },
-    {
-      "title": "Reach us",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    }
-  ],
   "footerNote": "Snow Day Calculator is an independent site and is not affiliated with the National Weather Service. Chances are estimates to help you plan — the school district makes the call.",
   "analyticsTags": {
-    "ga4": "G-5FX8FFT9MD"
+    "ga4": "G-5FX8FFT9MD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "snow-day-calculator.online"
+    }
   }
 }

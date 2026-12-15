@@ -220,7 +220,7 @@
     {
       "id": "can-and-cannot",
       "title": "What the number can and cannot tell you",
-      "body": "The National Weather Service supplies live forecast data for your ZIP code. The snow day calculator uses those data to estimate the chance of a closure.",
+      "body": "The National Weather Service supplies live forecast data for your ZIP code. The snow day calculator uses those data to estimate the chance of a closure. How much snow that takes differs from state to state — the [snow days by state](/states/) guide shows where closures are routine and why.",
       "table": {
         "caption": "Reading your ZIP code result",
         "columns": [
