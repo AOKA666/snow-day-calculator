@@ -193,7 +193,7 @@
         },
         {
           "title": "If the result looks wrong",
-          "body": "Say so through the [form on the contact page](/contact/): the zip code, the percentage you saw and what your district actually did. Those reports are what tune the model between winters."
+          "body": "Run a neighboring zip code too. On a marginal storm, districts a few miles apart can land on opposite sides of the forecast snow band, so a wide gap between two nearby numbers usually means the band's edge runs between you, not that one of them is wrong."
         }
       ]
     },
