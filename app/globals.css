@@ -23,6 +23,13 @@
   --ss-measure: 52ch;
 }
 
+/* The section head's lead escapes the container's measure: the kit caps
+   .ss-head itself at --ss-lead (880px), so the lead's own cap keeps it on the
+   same reading rhythm — at its 22.5px step, 52ch ≈ 64 characters a line. */
+.ss-head .ss-lead {
+  max-inline-size: var(--ss-measure);
+}
+
 :root {
   /* --ground paints the page's navy (html/body, the hero and the chrome);
      --background is the reading ground the ink tokens are tuned for. */
