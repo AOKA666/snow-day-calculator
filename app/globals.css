@@ -13,6 +13,16 @@
 @import url("https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&display=swap");
 
+/* Reading measure: the layout kit's :root sets --ss-measure: 80ch, which runs
+   body copy 84–100 characters a line at 1440px. In the site's rendering fonts
+   ch is wide (11px at 18px), so 52ch measures ~570px ≈ 65–71 characters a line,
+   landing every page's paragraphs inside the 45–75 character comfort band and
+   the tool's reading blocks under 90. :root:root out-weighs the kit's :root
+   regardless of import order. */
+:root:root {
+  --ss-measure: 52ch;
+}
+
 :root {
   /* --ground paints the page's navy (html/body, the hero and the chrome);
      --background is the reading ground the ink tokens are tuned for. */

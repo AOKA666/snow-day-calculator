@@ -14,16 +14,16 @@
     {
       "id": "how-many-snow-days",
       "title": "How many snow days do US schools get?",
-      "body": "There is no single national number, because closures are decided district by district, not counted nationally. What is verifiable is the pattern behind them: the National Weather Service's climate records show snowfall is heavily concentrated in a band covering the Great Lakes states, upstate New York and northern New England, with a second band through the Rockies. Districts in those areas plan for winter closures the way southern districts plan for hurricane days, and their calendars often build make-up days in from the start. If you want the underlying snowfall numbers for your own area, the National Weather Service publishes climate records for every US station, and you can skip straight to the forecast that matters tonight on the [calculator at /](/)."
+      "body": "There is no single national number, because closures are decided district by district, not counted nationally. No agency publishes official counts of snow days by state, so the ranking below reads district behavior against climate records rather than any statewide statistic. What is verifiable is the pattern behind them: the National Weather Service's climate records show snowfall is heavily concentrated in a band covering the Great Lakes states, upstate New York and northern New England, with a second band through the Rockies. Districts in those areas plan for winter closures the way southern districts plan for hurricane days, and their calendars often build make-up days in from the start. If you want the underlying snowfall numbers for your own area, the National Weather Service publishes [climate records for every US station](https://www.weather.gov/wrh/climate), and you can skip straight to the forecast that matters tonight on the [calculator at /](/)."
     },
     {
       "id": "states-by-region",
       "title": "Which states close school most",
-      "body": "The ranking below groups states by how routinely their districts close for winter weather, based on National Weather Service climate records for snowfall and ice, last reviewed against those records at publication and refreshed each winter. It is deliberately an ordering, not a table of averages: closure counts are recorded district by district rather than reported statewide, so any single per-state figure would be an invention. Read the order as a guide to expectations, then let the [calculator at /](/) tell you what tonight actually holds.",
+      "body": "The ranking below groups states by how routinely their districts close for winter weather, based on National Weather Service climate records and NOAA's [U.S. Climate Normals](https://www.ncei.noaa.gov/access/us-climate-normals/) for snowfall and ice, last reviewed against those records at publication and refreshed each winter. It is deliberately an ordering, not a table of averages: closure counts are recorded district by district rather than reported statewide, so any single per-state figure would be an invention. Read the order as a guide to expectations, then let the [calculator at /](/) tell you what tonight actually holds.",
       "items": [
         {
           "title": "Most frequent: the Great Lakes and Upper Midwest",
-          "body": "Michigan, Minnesota, Wisconsin, North Dakota, South Dakota and Iowa sit at the top of the list. Districts along Michigan's lake-effect shores and in northwest Pennsylvania and western New York see some of the heaviest snowfall in the country, and lake-effect bands can drop a school-closing snowfall on one district while leaving the next one clear. Here, a snow day is a normal part of the school year rather than an event."
+          "body": "Michigan, Minnesota, Wisconsin, North Dakota, South Dakota and Iowa sit at the top of snow days by state. Districts along Michigan's lake-effect shores and in northwest Pennsylvania and western New York see some of the heaviest snowfall in the country, and lake-effect bands can drop a school-closing snowfall on one district while leaving the next one clear. Here, a snow day is a normal part of the school year rather than an event."
         },
         {
           "title": "Close behind: the Northeast",
@@ -65,7 +65,7 @@
     {
       "id": "state-policies",
       "title": "How state rules change the odds",
-      "body": "Even with the same storm, two neighboring districts can make opposite calls because their states run different rulebooks. Three policy pieces decide how eager a district is to call a snow day, and how it pays for one. Knowing which rules your state uses is the second half of reading tonight's number on the [calculator at /](/).",
+      "body": "Even with the same storm, two neighboring districts can make opposite calls because their states run different rulebooks. Policy, more than weather, is why snow days by state rarely match the snowfall map. Three policy pieces decide how eager a district is to call a snow day, and how it pays for one. Knowing which rules your state uses is the second half of reading tonight's number on the [calculator at /](/).",
       "items": [
         {
           "title": "Calamity-day allowances",
@@ -84,7 +84,7 @@
     {
       "id": "data-coverage",
       "title": "What this data covers, and what it does not",
-      "body": "Being straight about the limits: everything on this page covers US states only. The forecast data behind the [calculator at /](/) comes from the National Weather Service, which does not cover Canada, so no claim here extends outside the United States. The state ordering rests on National Weather Service climate records for snowfall and ice, reviewed at publication and refreshed each winter; because closures are recorded district by district rather than reported statewide, the ordering reflects typical closure behavior rather than official per-state counts, and your district's own practice can differ from its state's norm. For the model behind the probability itself, the method notes on the [calculator page at /](/) list the factors and their data sources."
+      "body": "Being straight about the limits: everything on this page covers US states only. The forecast data behind the [calculator at /](/) comes from the National Weather Service, which does not cover Canada, so no claim here extends outside the United States. The state ordering rests on National Weather Service climate records for snowfall and ice, reviewed at publication and refreshed each winter; because closures are recorded district by district rather than reported statewide, the ordering reflects typical closure behavior rather than official per-state counts, and your district's own practice can differ from its state's norm. Read this page as the most complete public picture of snow days by state that official records allow. For the model behind the probability itself, the method notes on the [calculator page at /](/) list the factors and their data sources."
     },
     {
       "id": "use-the-calculator",
@@ -103,7 +103,7 @@
     },
     {
       "question": "How much snow does it take to close school in my state?",
-      "answer": "Most districts follow an unwritten local threshold rather than a statewide cutoff. An inch or two may close schools in the South, while districts in lake-effect states like Michigan and New York often have enough plows to clear much deeper snow before buses run. Ice can override any snowfall total if bus routes are unsafe."
+      "answer": "Most districts follow an unwritten local threshold rather than a statewide cutoff. That local threshold is why snow days by state track district practice more than the snowfall map. An inch or two may close schools in the South, while districts in lake-effect states like Michigan and New York often have enough plows to clear much deeper snow before buses run. Ice can override any snowfall total if bus routes are unsafe."
     }
   ]
 }
