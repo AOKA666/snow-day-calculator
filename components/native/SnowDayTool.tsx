@@ -105,6 +105,41 @@ export default function SnowDayTool({ strings }: { strings: Strings }) {
           ? "network"
           : undefined;
 
+  // The result is the visitor's to keep: a plain-text copy built on their own
+  // device, downloaded as a file, nothing sent anywhere (site principle P41).
+  function downloadResult(): void {
+    if (!result) return;
+    const lines: string[] = [
+      "Snow Day Calculator",
+      `ZIP code: ${result.zip}`,
+      `Chance of a snow day tomorrow: ${result.pct}%`,
+      `Verdict: ${strings[result.bandKey as keyof Strings] as string}`,
+      `Place: ${result.place}`,
+      "",
+      "Factors:",
+    ];
+    for (const factor of result.factors) {
+      const name = strings[FACTOR_LABEL[factor.key as ToolFactorKey]] as string;
+      const word = strings[factor.wordKey as keyof Strings] as string;
+      lines.push(`- ${name}: ${word}${factor.val ? ` (${factor.val})` : ""}`);
+    }
+    lines.push("", `Forecast issued: ${result.forecastIssued}`);
+    if (result.week.length) {
+      lines.push("", "Next school days:");
+      for (const day of result.week) lines.push(`- ${day.label}: ${day.pct}%`);
+    }
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `snow-day-${result.zip}.txt`;
+    link.setAttribute("data-shipsite-export", "txt");
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div
       data-capability="snow-day-chance"
@@ -258,6 +293,17 @@ export default function SnowDayTool({ strings }: { strings: Strings }) {
                     ))}
                   </ul>
                 ) : null}
+                <p className="result-download">
+                  <button
+                    type="button"
+                    className="chip"
+                    data-tool-download
+                    data-shipsite-export="txt"
+                    onClick={downloadResult}
+                  >
+                    Download result (.txt)
+                  </button>
+                </p>
               </div>
             ) : null}
           </div>

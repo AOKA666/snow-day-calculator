@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Snow Day Calculator – Will School Be Closed Tomorrow?",
-      "description": "Enter your zip code and get a snow day percentage for tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown you can check.",
+      "description": "Enter your zip code for a snow day percentage on tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -48,7 +48,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Snow Day Calculator",
-      "description": "How the Snow Day Calculator handles your data: the percentage is computed in your browser, the forecast comes from the National Weather Service, and no account is needed.",
+      "description": "How the Snow Day Calculator handles your data: results are computed in your browser, forecasts come from the National Weather Service, no account needed.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -1047,7 +1047,7 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": "input[type=text]{height:48px;background:#fff;border:2px solid #8FA0AF;border-radius:10px;color:#16242F;font:inherit}\ninput[type=text]:hover{border-color:#16242F}\ninput[type=text]:focus-visible{outline:3px solid #C07E1F;outline-offset:1px;border-color:#C07E1F}\n.chip{background:#E4EBF2;color:#16242F;border:none;border-radius:10px;padding:12px 16px;font-size:16px;text-decoration:underline;cursor:pointer}\n.chip:hover{background:#E8A13C;color:#1B2B3C}\n.chip:focus-visible{outline:3px solid #C07E1F;outline-offset:2px}\n.chip:active{background:#B57718;color:#1B2B3C}\nbutton.ss-primary{height:56px;background:#E8A13C;color:#1B2B3C;border:2px solid #C07E1F;border-radius:10px;font-size:18px;font-weight:700}\nbutton.ss-primary:hover{background:#D08F28;border-color:#A96C15}\nbutton.ss-primary:active{background:#B57718;border-color:#8F5E10}\nbutton.ss-primary:focus-visible{outline:3px solid #C07E1F;outline-offset:2px}\nbutton.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n \n.ss-header{background:#16242F}\n.ss-footer{background:#16242F}",
+  "recipeCss": "input[type=text]{height:48px;background:#fff;border:2px solid #64798B;border-radius:10px;color:#16242F;font:inherit}\ninput[type=text]:hover{border-color:#16242F}\ninput[type=text]:focus-visible{outline:3px solid #C07E1F;outline-offset:1px;border-color:#C07E1F}\n.chip{background:#E4EBF2;color:#16242F;border:none;border-radius:10px;padding:12px 16px;font-size:16px;text-decoration:underline;cursor:pointer}\n.chip:hover{background:#E8A13C;color:#1B2B3C}\n.chip:focus-visible{outline:3px solid #C07E1F;outline-offset:2px}\n.chip:active{background:#B57718;color:#1B2B3C}\nbutton.ss-primary{height:56px;background:#E8A13C;color:#1B2B3C;border:2px solid #C07E1F;border-radius:10px;font-size:18px;font-weight:700}\nbutton.ss-primary:hover{background:#D08F28;border-color:#A96C15}\nbutton.ss-primary:active{background:#B57718;border-color:#8F5E10}\nbutton.ss-primary:focus-visible{outline:3px solid #C07E1F;outline-offset:2px}\nbutton.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n \n.ss-header{background:#16242F}\n.ss-footer{background:#16242F}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [

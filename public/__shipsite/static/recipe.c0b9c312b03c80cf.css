@@ -1,4 +1,4 @@
-input[type=text]{height:48px;background:#fff;border:2px solid #8FA0AF;border-radius:10px;color:#16242F;font:inherit}
+input[type=text]{height:48px;background:#fff;border:2px solid #64798B;border-radius:10px;color:#16242F;font:inherit}
 input[type=text]:hover{border-color:#16242F}
 input[type=text]:focus-visible{outline:3px solid #C07E1F;outline-offset:1px;border-color:#C07E1F}
 .chip{background:#E4EBF2;color:#16242F;border:none;border-radius:10px;padding:12px 16px;font-size:16px;text-decoration:underline;cursor:pointer}

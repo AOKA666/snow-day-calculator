@@ -1,6 +1,6 @@
 {
   "title": "Snow Day Calculator – Will School Be Closed Tomorrow?",
-  "description": "Enter your zip code and get a snow day percentage for tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown you can check.",
+  "description": "Enter your zip code for a snow day percentage on tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown.",
   "h1": "Snow Day Calculator",
   "heroText": "Type in a US zip code and this snow day calculator shows the chance schools close tomorrow, as one percentage with a factor breakdown underneath. The forecast comes from the National Weather Service, the math runs in your browser, and no account is needed. Check the number tonight and refresh it in the morning as the forecast firms up.",
   "ctas": [
