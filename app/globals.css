@@ -700,6 +700,12 @@ textarea {
   color: var(--text-inverse);
 }
 
+.ss-bands-scene {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-control);
+}
+
 .ss-band-row {
   display: grid;
   grid-template-columns: minmax(74px, auto) 1fr;

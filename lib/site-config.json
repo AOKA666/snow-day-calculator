@@ -885,6 +885,24 @@
   "demandSelectionHash": "b5b74988751539cfdb6403e7d0ec14058e3090b0a167ee663a0792195df08e16",
   "assetPlan": [
     {
+      "path": "/images/winter-morning.png",
+      "subject": "Abstract winter-morning drawing: deep slate-blue field with a quiet band of pale snow and a line of amber light on the horizon, one small snow-gauge post standing in the snow, drawn flat",
+      "purpose": "Anchors the forecast-source section on the home page",
+      "alt": "Flat drawing of a winter-storm morning: a slate-blue sky with light snowfall, a pale band of snow, a line of amber light on the horizon and one small snow-gauge post",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "forecast-source",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
       "path": "/images/entities/factor-snowfall.svg",
       "subject": "Snowfall",
       "purpose": "",

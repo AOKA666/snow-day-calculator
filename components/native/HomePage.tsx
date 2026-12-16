@@ -77,6 +77,14 @@ function BandsAside({ table }: { table: SectionTable }) {
   return (
     <div className="ss-bands">
       <h3 className="ss-bands-title">{table.caption}</h3>
+      <img
+        className="ss-bands-scene"
+        src="/images/winter-morning.png"
+        alt="Flat drawing of a winter-storm morning: a slate-blue sky with light snowfall, a pale band of snow, a line of amber light on the horizon and one small snow-gauge post"
+        width={1200}
+        height={360}
+        loading="lazy"
+      />
       {table.rows.map((row, index) => {
         const icon = row.recordKey ? MARKS[row.recordKey] : undefined;
         return (
