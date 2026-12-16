@@ -15,6 +15,7 @@ export default function StatesPage({
   content: PageContent;
 }) {
   const strings = uiStringsFor(siteConfig.language);
+  const closing = content.sections?.find(section => section.id === "use-the-calculator");
   const faq = content.faq ?? [];
   const cta = content.ctas?.[0];
   return (
@@ -23,7 +24,7 @@ export default function StatesPage({
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
         <Section id="doc-title" title={content.h1} level={1} lead={content.heroText} />
-        {(content.sections ?? []).map((section) => (
+        {(content.sections ?? []).filter(section => section !== closing).map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body}
             {section.items?.length ? (
@@ -37,18 +38,20 @@ export default function StatesPage({
           </Section>
         ))}
         {faq.length ? (
-          <Section id="faq" title={strings.faqTitle}>
+          <Section id="faq" title="Questions about snow days by state">
             <Faq items={faq} />
           </Section>
         ) : null}
-        <Closing
-          id="check-tonight"
-          title={strings.toolClosingTitle}
-          line={strings.toolClosingLine}
-          action={
-            <a href={cta?.href ?? "/"}>{cta?.label ?? strings.toolClosingAction}</a>
-          }
-        />
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a href={cta?.href ?? "/"}>{cta?.label ?? strings.toolClosingAction}</a>
+            }
+          />
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>

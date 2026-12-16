@@ -82,24 +82,28 @@
       ]
     },
     {
-      "id": "use-the-calculator",
-      "title": "Reading your own district's threshold with the calculator",
-      "body": "This guide tells you where your state sits; the [calculator at /](/) tells you what tonight holds. Enter your ZIP code on the homepage and you get a closure probability for tonight, together with a breakdown of the factors behind it — snowfall, timing, temperature and ice — so the number is an argument you can check, not just a figure. To interpret it, combine the probability with your state's row above: a moderate probability in a lake-effect Michigan district means something different from the same probability in Missouri, because the local threshold and the state's make-up rules differ. If tonight's call matters, check again in the morning — the probability updates with the National Weather Service forecast as it changes."
-    },
-    {
       "id": "data-coverage",
       "title": "What this data covers, and what it does not",
       "body": "Being straight about the limits: everything on this page covers US states only. The forecast data behind the [calculator at /](/) comes from the National Weather Service, which does not cover Canada, so no claim here extends outside the United States. The state ordering rests on National Weather Service climate records for snowfall and ice, reviewed at publication and refreshed each winter; because closures are recorded district by district rather than reported statewide, the ordering reflects typical closure behavior rather than official per-state counts, and your district's own practice can differ from its state's norm. For the model behind the probability itself, the method notes on the [calculator page at /](/) list the factors and their data sources."
+    },
+    {
+      "id": "use-the-calculator",
+      "title": "Tonight’s forecast for your district",
+      "body": "Enter your ZIP code to read tonight's closure probability and its five-factor breakdown on the calculator on the homepage at [calculator at /](/)."
     }
   ],
   "faq": [
     {
-      "question": "Does this page cover Canada or Ontario?",
-      "answer": "No. The forecast data behind the calculator is drawn from the US National Weather Service, which does not cover Canada, so nothing on this page or in the tool extends to Canadian school closures."
+      "question": "What is a calamity day?",
+      "answer": "A calamity day is a day school closes for an emergency such as a winter storm. Some states let districts miss a limited number of days without making them up. A district may be more willing to close while it has days left. Once it uses them up, it may favor a delay if roads will be safe by midmorning."
     },
     {
-      "question": "Do I need an account or anything installed to use the calculator?",
-      "answer": "No. The calculator runs entirely in your browser from the homepage: enter a US ZIP code, get tonight's probability and factor breakdown, with nothing to install and no sign-in."
+      "question": "What are remote learning days?",
+      "answer": "On remote learning days, students complete schoolwork at home while school buildings are closed. In states that authorize e-learning for severe weather, districts can count qualifying days as instruction. That makes traditional snow days rarer because students can keep learning without adding a make-up day to the calendar."
+    },
+    {
+      "question": "How much snow does it take to close school in my state?",
+      "answer": "Most districts follow an unwritten local threshold rather than a statewide cutoff. An inch or two may close schools in the South, while districts in lake-effect states like Michigan and New York often have enough plows to clear much deeper snow before buses run. Ice can override any snowfall total if bus routes are unsafe."
     }
   ]
 }
