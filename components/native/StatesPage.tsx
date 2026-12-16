@@ -19,6 +19,38 @@ function formatDate(at: string): string {
   }).format(date);
 }
 
+// A section's data table, drawn in code from the approved copy (post-launch: every
+// screen of the guide needs something the eye can land on).
+function GuideTable({ table }: { table: NonNullable<PageContent["sections"][number]["table"]> }) {
+  return (
+    <div className="ss-table-card">
+      <div className="ss-scroll">
+        <table>
+          <caption>{table.caption}</caption>
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, index) => (
+              <tr key={index}>
+                {row.cells.map((cell, cellIndex) => (
+                  <td key={cellIndex}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export default function StatesPage({
   route,
   content,
@@ -46,6 +78,7 @@ export default function StatesPage({
         {(content.sections ?? []).filter(section => section !== closing).map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body}
+            {section.table ? <GuideTable table={section.table} /> : null}
             {section.items?.length ? (
               <Points
                 items={section.items.map((item) => ({

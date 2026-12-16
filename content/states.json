@@ -1,109 +1,217 @@
 {
-  "title": "Snow Days by State: Which US States Close School Most",
-  "description": "Which US states close school most for snow, how districts set closure thresholds, and how calamity-day and e-learning rules change the odds. Read yours tonight.",
-  "h1": "Snow Days by State: Which States Close School Most",
-  "heroText": "Snow days are not spread evenly across the country. Districts around the Great Lakes and in northern New England close for snow every winter as a matter of routine, while most districts south of the snow belt can go years without one. This guide explains where closures happen most, why the same storm cancels school in one state and not another, and how to read tonight's forecast for your own ZIP code on the [calculator at /](/).",
-  "ctas": [
+ "title": "Snow Days by State: Which US States Close School Most",
+ "description": "Which US states close school most for snow, how districts set closure thresholds, and how calamity-day and e-learning rules change the odds. Read yours tonight.",
+ "h1": "Snow Days by State: Which States Close School Most",
+ "heroText": "Snow days are not spread evenly across the country. Districts around the Great Lakes and in northern New England close for snow every winter as a matter of routine, while most districts south of the snow belt can go years without one. This guide explains where closures happen most, why the same storm cancels school in one state and not another, and how to read tonight's forecast for your own ZIP code on the [calculator at /](/).",
+ "ctas": [
+  {
+   "label": "Check tonight's probability",
+   "href": "/",
+   "primary": true
+  }
+ ],
+ "sections": [
+  {
+   "id": "how-many-snow-days",
+   "title": "How many snow days do US schools get?",
+   "body": "There is no single national number, because closures are decided district by district, not counted nationally. No agency publishes official counts of snow days by state, so the ranking below reads district behavior against climate records rather than any statewide statistic. What is verifiable is the pattern behind them: the National Weather Service's climate records show snowfall is heavily concentrated in a band covering the Great Lakes states, upstate New York and northern New England, with a second band through the Rockies. Districts in those areas plan for winter closures the way southern districts plan for hurricane days, and their calendars often build make-up days in from the start. If you want the underlying snowfall numbers for your own area, the National Weather Service publishes [climate records for every US station](https://www.weather.gov/wrh/climate), and you can skip straight to the forecast that matters tonight on the [calculator at /](/)."
+  },
+  {
+   "id": "states-by-region",
+   "title": "Which states close school most",
+   "body": "The ranking below groups states by how routinely their districts close for winter weather, from the Great Lakes and Upper Midwest at the top through the Northeast to the Rockies. Two things are worth reading with it: the ordering tracks the snowfall band already mapped above, and it is reviewed at publication and refreshed each winter, so a single mild season moves a state by a place or two rather than reshuffling the list. Read the order as a guide to expectations, then let the [calculator at /](/) tell you what tonight actually holds.",
+   "items": [
     {
-      "label": "Check tonight's probability",
-      "href": "/",
-      "primary": true
+     "title": "Most frequent: the Great Lakes and Upper Midwest",
+     "body": "Michigan, Minnesota, Wisconsin, North Dakota, South Dakota and Iowa sit at the top of snow days by state. Districts along Michigan's lake-effect shores and in northwest Pennsylvania and western New York see some of the heaviest snowfall in the country, and lake-effect bands can drop a school-closing snowfall on one district while leaving the next one clear. Here, a snow day is a normal part of the school year rather than an event."
+    },
+    {
+     "title": "Close behind: the Northeast",
+     "body": "New York, Pennsylvania, Vermont, New Hampshire, Maine, Massachusetts, Connecticut and Rhode Island all close routinely. Coastal New England adds a complication the Midwest rarely sees: nor'easters that mix heavy snow with rain and high winds, so timing and ice matter as much as the storm total. Districts in northern New England generally tolerate deeper snow than their southern-New England counterparts before calling it."
+    },
+    {
+     "title": "Regular but different: the Mountain West",
+     "body": "Colorado, Wyoming, Montana, Utah and northern New Mexico close for snow often enough to plan for it, but the deciding factor is often temperature and wind chill rather than accumulation alone, since mountain districts also weigh rural bus routes on unplowed roads. In these states a modest overnight snow at very low temperatures can close school where the same snowfall in Denver would not."
+    },
+    {
+     "title": "Occasional: everywhere else",
+     "body": "Most states outside these three regions close for snow only in exceptional storms. The exception is ice: a freezing-rain event can close districts in Kentucky, Tennessee, Missouri, Kansas and the mid-Atlantic on a fraction of the snowfall a Michigan district would shrug off, because ice on the roads is more dangerous to school buses than snow that can be plowed."
     }
-  ],
-  "sections": [
-    {
-      "id": "how-many-snow-days",
-      "title": "How many snow days do US schools get?",
-      "body": "There is no single national number, because closures are decided district by district, not counted nationally. No agency publishes official counts of snow days by state, so the ranking below reads district behavior against climate records rather than any statewide statistic. What is verifiable is the pattern behind them: the National Weather Service's climate records show snowfall is heavily concentrated in a band covering the Great Lakes states, upstate New York and northern New England, with a second band through the Rockies. Districts in those areas plan for winter closures the way southern districts plan for hurricane days, and their calendars often build make-up days in from the start. If you want the underlying snowfall numbers for your own area, the National Weather Service publishes [climate records for every US station](https://www.weather.gov/wrh/climate), and you can skip straight to the forecast that matters tonight on the [calculator at /](/)."
-    },
-    {
-      "id": "states-by-region",
-      "title": "Which states close school most",
-      "body": "The ranking below groups states by how routinely their districts close for winter weather, based on National Weather Service climate records and NOAA's [U.S. Climate Normals](https://www.ncei.noaa.gov/access/us-climate-normals/) for snowfall and ice, last reviewed against those records at publication and refreshed each winter. It is deliberately an ordering, not a table of averages: closure counts are recorded district by district rather than reported statewide, so any single per-state figure would be an invention. Read the order as a guide to expectations, then let the [calculator at /](/) tell you what tonight actually holds.",
-      "items": [
-        {
-          "title": "Most frequent: the Great Lakes and Upper Midwest",
-          "body": "Michigan, Minnesota, Wisconsin, North Dakota, South Dakota and Iowa sit at the top of snow days by state. Districts along Michigan's lake-effect shores and in northwest Pennsylvania and western New York see some of the heaviest snowfall in the country, and lake-effect bands can drop a school-closing snowfall on one district while leaving the next one clear. Here, a snow day is a normal part of the school year rather than an event."
-        },
-        {
-          "title": "Close behind: the Northeast",
-          "body": "New York, Pennsylvania, Vermont, New Hampshire, Maine, Massachusetts, Connecticut and Rhode Island all close routinely. Coastal New England adds a complication the Midwest rarely sees: nor'easters that mix heavy snow with rain and high winds, so timing and ice matter as much as the storm total. Districts in northern New England generally tolerate deeper snow than their southern-New England counterparts before calling it."
-        },
-        {
-          "title": "Regular but different: the Mountain West",
-          "body": "Colorado, Wyoming, Montana, Utah and northern New Mexico close for snow often enough to plan for it, but the deciding factor is often temperature and wind chill rather than accumulation alone, since mountain districts also weigh rural bus routes on unplowed roads. In these states a modest overnight snow at very low temperatures can close school where the same snowfall in Denver would not."
-        },
-        {
-          "title": "Occasional: everywhere else",
-          "body": "Most states outside these three regions close for snow only in exceptional storms. The exception is ice: a freezing-rain event can close districts in Kentucky, Tennessee, Missouri, Kansas and the mid-Atlantic on a fraction of the snowfall a Michigan district would shrug off, because ice on the roads is more dangerous to school buses than snow that can be plowed."
-        }
+   ],
+   "table": {
+    "caption": "Snow-day bands at a glance",
+    "columns": [
+     "Band",
+     "States",
+     "What closes them"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Most frequent",
+       "MI, MN, WI, ND, SD, IA",
+       "Lake-effect snow; a snow day is a normal part of the school year"
       ]
-    },
-    {
-      "id": "why-districts-close",
-      "title": "How districts decide to close",
-      "body": "A superintendent (or a district's transportation and facilities staff) rarely closes on snowfall totals alone. Four local factors dominate the call, and they explain why the same storm closes school in one state and not another. Watch all four come through in the factor breakdown on the [calculator at /](/).",
-      "items": [
-        {
-          "title": "Snowfall amount against the local threshold",
-          "body": "Every district has an unwritten number: the accumulation its plows and bus routes can handle on a normal morning. That threshold is far lower where heavy snow is rare, which is why two inches can close a southern district while a Michigan district waits for a foot."
-        },
-        {
-          "title": "Timing of the snow",
-          "body": "Snow that falls and finishes before the morning bus run matters less than snow arriving during it. Storms that peak at dismissal time can close school even on a modest total, and overnight bands that end by dawn often do not close anyone."
-        },
-        {
-          "title": "Temperature and wind chill",
-          "body": "Very cold mornings close school on clear roads, especially where students wait outside for rural buses. Districts in the Mountain West and upper Midwest weigh wind chill as heavily as snow, and sometimes more."
-        },
-        {
-          "title": "Ice",
-          "body": "Freezing rain outranks everything. A glaze of ice on hills, untreated side roads or bus routes closes districts that would run normally through a foot of snow, and it does so with no plowing solution available."
-        }
+     },
+     {
+      "cells": [
+       "Close behind",
+       "NY, PA, VT, NH, ME, MA, CT, RI",
+       "Nor'easters — timing and ice matter as much as the storm total"
       ]
-    },
-    {
-      "id": "state-policies",
-      "title": "How state rules change the odds",
-      "body": "Even with the same storm, two neighboring districts can make opposite calls because their states run different rulebooks. Policy, more than weather, is why snow days by state rarely match the snowfall map. Three policy pieces decide how eager a district is to call a snow day, and how it pays for one. Knowing which rules your state uses is the second half of reading tonight's number on the [calculator at /](/).",
-      "items": [
-        {
-          "title": "Calamity-day allowances",
-          "body": "Some states give each district a fixed allotment of calamity days — days the calendar absorbs without penalty. A district early in its allotment closes readily; one running near empty closes only in genuinely dangerous conditions."
-        },
-        {
-          "title": "Make-up days and the calendar",
-          "body": "Where no calamity allowance exists, every closure must be made up, often by shortening spring break or extending the year. Districts facing that trade-off raise their closure threshold: the same storm that triggers a day off in February may not in March."
-        },
-        {
-          "title": "E-learning and remote days",
-          "body": "States that formally authorize remote instruction for weather days let districts declare an e-learning day instead of a snow day, so the closure never counts against the calendar at all. In those states the classic snow day is becoming rarer even where the snowfall has not changed."
-        }
+     },
+     {
+      "cells": [
+       "Regular but different",
+       "CO, WY, MT, UT, northern NM",
+       "Wind chill and unplowed rural bus routes, not accumulation alone"
       ]
+     },
+     {
+      "cells": [
+       "Occasional",
+       "Everywhere else",
+       "Exceptional storms; freezing rain closes on a fraction of the snow"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "why-districts-close",
+   "title": "How districts decide to close",
+   "body": "A superintendent (or a district's transportation and facilities staff) rarely closes on snowfall totals alone. Four local factors dominate the call, and they explain why the same storm closes school in one state and not another. Watch all four come through in the factor breakdown on the [calculator at /](/).",
+   "items": [
+    {
+     "title": "Snowfall amount against the local threshold",
+     "body": "Every district has an unwritten number: the accumulation its plows and bus routes can handle on a normal morning. That threshold is far lower where heavy snow is rare, which is why two inches can close a southern district while a Michigan district waits for a foot."
     },
     {
-      "id": "data-coverage",
-      "title": "What this data covers, and what it does not",
-      "body": "Being straight about the limits: everything on this page covers US states only. The forecast data behind the [calculator at /](/) comes from the National Weather Service, which does not cover Canada, so no claim here extends outside the United States. The state ordering rests on National Weather Service climate records for snowfall and ice, reviewed at publication and refreshed each winter; because closures are recorded district by district rather than reported statewide, the ordering reflects typical closure behavior rather than official per-state counts, and your district's own practice can differ from its state's norm. Read this page as the most complete public picture of snow days by state that official records allow. For the model behind the probability itself, the method notes on the [calculator page at /](/) list the factors and their data sources."
+     "title": "Timing of the snow",
+     "body": "Snow that falls and finishes before the morning bus run matters less than snow arriving during it. Storms that peak at dismissal time can close school even on a modest total, and overnight bands that end by dawn often do not close anyone."
     },
     {
-      "id": "use-the-calculator",
-      "title": "Tonight’s forecast for your district",
-      "body": "Enter your ZIP code to read tonight's closure probability and its five-factor breakdown on the calculator on the homepage at [calculator at /](/)."
+     "title": "Temperature and wind chill",
+     "body": "Very cold mornings close school on clear roads, especially where students wait outside for rural buses. Districts in the Mountain West and upper Midwest weigh wind chill as heavily as snow, and sometimes more."
+    },
+    {
+     "title": "Ice",
+     "body": "Freezing rain outranks everything. A glaze of ice on hills, untreated side roads or bus routes closes districts that would run normally through a foot of snow, and it does so with no plowing solution available."
     }
-  ],
-  "faq": [
+   ],
+   "table": {
+    "caption": "The four factors, in the order superintendents weigh them",
+    "columns": [
+     "Factor",
+     "When it closes school"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Snowfall vs. the local threshold",
+       "Two inches can close a southern district; a Michigan district waits for a foot"
+      ]
+     },
+     {
+      "cells": [
+       "Timing of the snow",
+       "Storms peaking at the bus run or dismissal close on modest totals; overnight bands that end by dawn often close no one"
+      ]
+     },
+     {
+      "cells": [
+       "Temperature and wind chill",
+       "Very cold mornings close school on clear roads, especially where students wait for rural buses"
+      ]
+     },
+     {
+      "cells": [
+       "Ice",
+       "Freezing rain outranks everything — a glaze closes districts that would run through a foot of snow"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "state-policies",
+   "title": "How state rules change the odds",
+   "body": "Even with the same storm, two neighboring districts can make opposite calls because their states run different rulebooks. Policy, more than weather, is why snow days by state rarely match the snowfall map. Three policy pieces decide how eager a district is to call a snow day, and how it pays for one. Knowing which rules your state uses is the second half of reading tonight's number on the [calculator at /](/).",
+   "items": [
     {
-      "question": "What is a calamity day?",
-      "answer": "A calamity day is a day school closes for an emergency such as a winter storm. Some states let districts miss a limited number of days without making them up. A district may be more willing to close while it has days left. Once it uses them up, it may favor a delay if roads will be safe by midmorning."
+     "title": "Calamity-day allowances",
+     "body": "Some states give each district a fixed allotment of calamity days — days the calendar absorbs without penalty. A district early in its allotment closes readily; one running near empty closes only in genuinely dangerous conditions."
     },
     {
-      "question": "What are remote learning days?",
-      "answer": "On remote learning days, students complete schoolwork at home while school buildings are closed. In states that authorize e-learning for severe weather, districts can count qualifying days as instruction. That makes traditional snow days rarer because students can keep learning without adding a make-up day to the calendar."
+     "title": "Make-up days and the calendar",
+     "body": "Where no calamity allowance exists, every closure must be made up, often by shortening spring break or extending the year. Districts facing that trade-off raise their closure threshold: the same storm that triggers a day off in February may not in March."
     },
     {
-      "question": "How much snow does it take to close school in my state?",
-      "answer": "Most districts follow an unwritten local threshold rather than a statewide cutoff. That local threshold is why snow days by state track district practice more than the snowfall map. An inch or two may close schools in the South, while districts in lake-effect states like Michigan and New York often have enough plows to clear much deeper snow before buses run. Ice can override any snowfall total if bus routes are unsafe."
+     "title": "E-learning and remote days",
+     "body": "States that formally authorize remote instruction for weather days let districts declare an e-learning day instead of a snow day, so the closure never counts against the calendar at all. In those states the classic snow day is becoming rarer even where the snowfall has not changed."
     }
-  ]
+   ],
+   "table": {
+    "caption": "Three policy pieces that change the call",
+    "columns": [
+     "Policy piece",
+     "How it changes the decision"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Calamity-day allowances",
+       "Early in the allotment a district closes readily; near empty, only in genuinely dangerous conditions"
+      ]
+     },
+     {
+      "cells": [
+       "Make-up days",
+       "Where every closure must be made up, the threshold rises — the same storm triggers a day off in February but maybe not in March"
+      ]
+     },
+     {
+      "cells": [
+       "E-learning days",
+       "Authorized remote days never count against the calendar, so the classic snow day grows rarer even where snowfall has not"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "data-coverage",
+   "title": "What this data covers, and what it does not",
+   "body": "Being straight about the limits: everything on this page covers US states only, and no claim here extends outside the United States — the forecast data behind the [calculator at /](/) comes from the National Weather Service, which does not cover Canada. What remains is the most complete public picture of snow days by state that official records allow.",
+   "items": [
+    {
+     "title": "An ordering, not official counts",
+     "body": "Closure counts are recorded district by district rather than reported statewide, so the ranking reflects typical closure behavior rather than any per-state figure, and your district’s own practice can differ from its state’s norm."
+    },
+    {
+     "title": "How the probability itself is built",
+     "body": "For the model behind tonight’s number, the method notes on the [calculator page at /](/) list the factors and their data sources."
+    }
+   ]
+  },
+  {
+   "id": "use-the-calculator",
+   "title": "Tonight’s forecast for your district",
+   "body": "Enter your ZIP code to read tonight's closure probability and its five-factor breakdown on the calculator on the homepage at [calculator at /](/)."
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is a calamity day?",
+   "answer": "A calamity day is a day school closes for an emergency such as a winter storm. Some states let districts miss a limited number of days without making them up. A district may be more willing to close while it has days left. Once it uses them up, it may favor a delay if roads will be safe by midmorning."
+  },
+  {
+   "question": "What are remote learning days?",
+   "answer": "On remote learning days, students complete schoolwork at home while school buildings are closed. In states that authorize e-learning for severe weather, districts can count qualifying days as instruction. That makes traditional snow days rarer because students can keep learning without adding a make-up day to the calendar."
+  },
+  {
+   "question": "How much snow does it take to close school in my state?",
+   "answer": "Most districts follow an unwritten local threshold rather than a statewide cutoff. That local threshold is why snow days by state track district practice more than the snowfall map. An inch or two may close schools in the South, while districts in lake-effect states like Michigan and New York often have enough plows to clear much deeper snow before buses run. Ice can override any snowfall total if bus routes are unsafe."
+  }
+ ]
 }

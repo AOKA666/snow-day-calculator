@@ -28,6 +28,15 @@
    same reading rhythm — at its 22.5px step, 52ch ≈ 64 characters a line. */
 .ss-head .ss-lead {
   max-inline-size: var(--ss-measure);
+  /* Post-launch: balance the lead's last line against its widest (a 135px stub under an 862px line read as a broken measure). */
+  text-wrap: balance;
+}
+
+/* Post-launch: a single-column point list reads at the same measure as prose
+   (its items ran ~115-125 characters a line on /privacy). Multi-column lists
+   keep the columns' own cap. */
+.ss-points[data-columns="1"] .ss-point {
+  max-inline-size: var(--ss-measure);
 }
 
 :root {
@@ -292,7 +301,9 @@ main :where(a:not([class])):hover {
 .ss-hero-head > h1 {
   justify-self: start;
   text-align: start;
-  max-inline-size: 16ch;
+  /* Post-launch: the hero headline sits on one line so the tool starts
+     directly under it (16ch wrapped "Snow Day Calculator" onto a second line). */
+  max-inline-size: 24ch;
   font-size: clamp(38px, 4.4vw, 60px);
   margin: 0;
 }
@@ -412,6 +423,56 @@ textarea {
 }
 
 /* ---------- the result ---------- */
+
+/* The idle frame's preview: what the answer will contain. It sits in the
+   result part so the tool fills its first screen with real growable content,
+   but it is styled quieter than a result — muted ink, no gauges, no number —
+   so nothing in it can be mistaken for an answer (site principle P6). */
+.ss-preview {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: center;
+  color: var(--muted);
+}
+
+.ss-preview-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ss-preview-factors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ss-preview-factor {
+  display: grid;
+  grid-template-columns: minmax(84px, 112px) 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.ss-preview-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.ss-preview-desc {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ss-preview-foot {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
 
 .ss-result {
   display: grid;

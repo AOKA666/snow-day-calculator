@@ -195,7 +195,16 @@
           "title": "If the result looks wrong",
           "body": "Say so through the [form on the contact page](/contact/): the zip code, the percentage you saw and what your district actually did. Those reports are what tune the model between winters."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Tonight's two checks, at a glance",
+        "columns": ["When to run it", "What the number means then", "What to do"],
+        "rows": [
+          { "cells": ["The night before", "50–79% is a genuine coin flip; the morning forecast update usually decides it", "Run the calculator and note the verdict"] },
+          { "cells": ["Early in the morning", "The overnight update is in — the same data your superintendent's team is reading", "Run it again; treat this second result as the one that matters"] },
+          { "cells": ["If the result looks wrong", "Your report is what tunes the model between winters", "Send the zip code, the percentage and what your district did through the contact form"] }
+        ]
+      }
     },
     {
       "id": "accuracy-honest",

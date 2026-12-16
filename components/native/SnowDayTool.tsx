@@ -29,6 +29,19 @@ const FACTOR_LABEL = {
 
 type ToolFactorKey = keyof typeof FACTOR_LABEL;
 
+// The idle frame previews what the answer contains — the five factors and what
+// each one means, in the order the result lists them. No numbers: the card is
+// full, but nothing in it can be mistaken for a result (site principle P6).
+const PREVIEW_ROWS: [string, string][] = [
+  ["factorSnowfall", "previewSnowfall"],
+  ["factorTiming", "previewTiming"],
+  ["factorTemperature", "previewTemperature"],
+  ["factorIce", "previewIce"],
+  ["factorWind", "previewWind"],
+  ["previewChanceName", "previewChance"],
+  ["previewWeekName", "previewWeek"],
+];
+
 // The working moment reads as progress: the bar fills stage by stage so the
 // visitor can see how far along the check is, not just that it is running.
 const STAGE_VALUE: Record<Stage, number> = { locating: 15, forecast: 55, weighing: 88 };
@@ -205,7 +218,24 @@ export default function SnowDayTool({ strings }: { strings: Strings }) {
         </form>
       }
       result={
-        status === "idle" && !result ? undefined : (
+        status === "idle" && !result ? (
+          <div className="ss-preview" data-tool-preview>
+            <p className="ss-preview-title">{strings.previewTitle}</p>
+            <ul className="ss-preview-factors">
+              {PREVIEW_ROWS.map(([nameKey, descKey]) => (
+                <li className="ss-preview-factor" key={nameKey}>
+                  <span className="ss-preview-name">
+                    {strings[nameKey as keyof Strings] as string}
+                  </span>
+                  <span className="ss-preview-desc">
+                    {strings[descKey as keyof Strings] as string}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="ss-preview-foot">{strings.previewFoot}</p>
+          </div>
+        ) : (
           <div className="ss-result" aria-live="polite" ref={resultRef}>
             {status === "working" ? (
               <div className="working">

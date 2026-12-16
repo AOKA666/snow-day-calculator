@@ -65,6 +65,19 @@ const en: Record<string, string> = {
   windDamaging: "damaging",
   gaugeFactorLabel: "{factor}: {word}, weighs {score} of 100",
   weekDayLabel: "{day}: {pct}% chance",
+  // The idle frame's preview: what the answer will contain — the five factors
+  // and what each means. Real content, never a fake number or word.
+  previewTitle: "What your forecast shows",
+  previewFoot: "Enter a ZIP code to fill in the numbers.",
+  previewSnowfall: "how much is expected to fall",
+  previewTiming: "overnight snow vs. the morning commute",
+  previewTemperature: "the snow–rain line for your district",
+  previewIce: "the glaze that closes schools fastest",
+  previewWind: "drifting and road visibility",
+  previewChanceName: "Your chance",
+  previewChance: "one clear percentage for tomorrow",
+  previewWeekName: "The week ahead",
+  previewWeek: "the next five mornings, ranked",
   unitInches: "in",
   tableChecked: "Checked",
   // Section headings the page's own code names (the closing, the FAQ)
