@@ -54,6 +54,9 @@
   --text-inverse-muted: #A7B8C6;
   --accent: #E8A13C;
   --accent-deep: #C07E1F;
+  /* Darker amber for text sitting on the alt surface (#E4EBF2): --accent-deep
+     reads 2.8:1 there, under the 3:1 large-text floor; this one reads 5.1:1. */
+  --accent-deep-strong: #8F540B;
   --accent-ink: #1B2B3C;
   --on-accent: #1B2B3C;
   --accent-hover: #D08F28;
@@ -283,7 +286,7 @@ main :where(a:not([class])):hover {
 
 /* The closing action is one underlined text link back to the tool. */
 .ss-closing-action a {
-  color: var(--accent-deep);
+  color: var(--accent-deep-strong);
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 700;
@@ -642,6 +645,10 @@ textarea {
 
 .ss-table-card table {
   inline-size: 100%;
+  /* A floor, not a cap: on a phone the card's .ss-scroll scrolls a table this
+     wide instead of letting auto layout squeeze a column to its longest word
+     (38px), where the words stack one or two characters a line. */
+  min-inline-size: 34rem;
   border-collapse: collapse;
   font-size: 15px;
 }
