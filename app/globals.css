@@ -667,6 +667,11 @@ textarea {
   color: var(--muted);
   padding: 10px 14px;
   border-block-end: 2px solid var(--muted);
+  /* A column head keeps its words on one line: "Score (0–100)" squeezed into
+     three lines of 73px on a 390px phone read as a broken label. The head
+     sets the column's floor, and the card's .ss-scroll scrolls the table
+     sideways when the floor no longer fits. */
+  white-space: nowrap;
 }
 
 .ss-table-card td {
