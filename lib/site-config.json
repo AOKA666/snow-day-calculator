@@ -1083,6 +1083,7 @@
   "brandLogo": "/brand/logo.svg",
   "footerNote": "Snow Day Calculator is an independent site and is not affiliated with the National Weather Service. Chances are estimates to help you plan — the school district makes the call.",
   "attribution": false,
+  "contactEmail": "hello@snow-day-calculator.online",
   "analyticsTags": {
     "ga4": "G-5FX8FFT9MD",
     "clarity": "zu0cozsfil",
