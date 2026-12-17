@@ -277,6 +277,95 @@
       "id": "verdict-plain",
       "title": "The verdict: we answer \"will school close?\" in plain words",
       "body": "At 80% or higher, the snow day calculator leans yes: “A snow day is very likely.” Below 50%, it leans no, though the 20–49% range flags possible delays. From 50% to 79%, the verdict calls it a coin flip. The sentence translates the percentage into plain words. Only your district can confirm a closure."
+    },
+    {
+      "id": "accuracy-direct-answer",
+      "title": "How accurate is this calculator: the direct answer",
+      "body": "This snow day calculator is an estimate built from tonight's official forecast — good for deciding whether to set an alarm, not a promise. It reads the same National Weather Service forecast your district does and applies published weights to five factors, so every number it shows can be traced back to its inputs; what it cannot do is guarantee what a superintendent decides by 6 am. When the forecast verifies, the percentage is a solid guide; when the storm shifts 50 miles overnight, the honest answer shifts with it."
+    },
+    {
+      "id": "accuracy-limits",
+      "title": "What the algorithm uses and where it stops: when the numbers can't be trusted",
+      "body": "Every estimate has edges, and these are this tool's, stated where you can check them.",
+      "items": [
+        {
+          "title": "Past ~48 hours, the forecast itself is the error",
+          "body": "National Weather Service forecasts are sharpest inside about two days, and the uncertainty grows fast beyond that. A 40% read on Sunday night for Wednesday carries more forecast uncertainty than a 40% read at 9 pm for tomorrow morning — weight the near date far more heavily."
+        },
+        {
+          "title": "District decisions are outside any model",
+          "body": "Superintendent judgment, calamity-day budgets, remote-learning policies and rural bus routes appear in no weather feed. The percentage estimates the weather's pull on the decision; it cannot know the decision itself."
+        },
+        {
+          "title": "Treat a low-confidence or near-50% result as a coin flip",
+          "body": "When the inputs genuinely disagree, the number lands near 50 — that band is the model saying it cannot tell. Set the alarm as if school is on, and recheck in the morning when a fresher forecast run exists."
+        }
+      ]
+    },
+    {
+      "id": "worked-example-14201",
+      "title": "A worked example you can recompute: ZIP 14201 (Buffalo, NY), tonight 2026-12-17",
+      "body": "This example is dated on purpose: run ZIP 14201 tonight and compare tonight's live forecast against the arithmetic below. On the evening of 2026-12-17, the National Weather Service forecast for 14201 read: 7.2 inches of snow overnight, snow ending before 6 am, a low of 18°F, no ice, wind 12 mph gusting to 24, and a 95% chance of precipitation — snow wrapping up by 5 am, ahead of the commute. The model this page runs in your browser turned those raw inputs into 49% — here is every number behind it, so you can check the method, not just trust the headline.",
+      "table": {
+        "caption": "How 49% is built from the 2026-12-17 forecast for 14201",
+        "columns": ["Factor", "Raw input", "Score (0–100)", "Weight", "Weighted points"],
+        "rows": [
+          { "cells": ["Snowfall", "7.2 in overnight", "85.2", "44%", "37.5"] },
+          { "cells": ["Temperature", "18°F", "79", "16%", "12.6"] },
+          { "cells": ["Wind", "12 mph sustained, gusts to 24 — the model weighs sustained wind", "8", "10%", "0.8"] },
+          { "cells": ["Timing", "snow ends by 5 am — none of it sits in the 5:30–10:00 commute window", "0", "14%", "0"] },
+          { "cells": ["Ice", "none forecast", "0", "16%", "0"] }
+        ],
+        "lastCheckedAt": "2026-12-17T21:00:00-05:00"
+      },
+      "items": [
+        {
+          "title": "From 50.9 to 49%: the confidence step",
+          "body": "The weighted points sum to 37.5 + 12.6 + 0.8 + 0 + 0 = 50.9 out of 100. The model then scales the total by forecast confidence — the 95% chance of precipitation multiplies 50.9 by 0.965 — and rounds, giving the 49% the tool displays. Rerun 14201 in the calculator above and read the factor breakdown beside tonight's number: the weights are identical, only the raw inputs have moved."
+        },
+        {
+          "title": "Why 49% is still useful",
+          "body": "A coin-flip band result is exactly when the method pays off. Snowfall scores 85.2 on its own — the storm is real — but none of it sits in the commute, so the honest read is: a true snowfall day is unlikely, a delay or an early close is live, and the morning forecast run decides it."
+        }
+      ]
+    },
+    {
+      "id": "common-misreads",
+      "title": "Three common misreads and how to read it right",
+      "body": "Most complaints about snow day percentages trace back to one of three misreads.",
+      "items": [
+        {
+          "title": "It is a district-decision estimate, not a weather guarantee",
+          "body": "The percentage weighs how the forecast usually moves school districts. It does not promise snow amounts, and it cannot promise what your district's office decides at 5 am. Judge the tool on how the weather pulls the decision — and on dated results — not on any single closing."
+        },
+        {
+          "title": "A percentage that drops overnight means the forecast firmed up, not that the math reversed",
+          "body": "Between evening and morning the National Weather Service replaces its forecast with newer runs, so a 65% at 9 pm can be a 45% at 6 am: the model recomputed from different inputs, the same way every time. That is why dated examples beat a moving number — compare the forecast each run showed, not just the headline."
+        },
+        {
+          "title": "A high number on a mild forecast means timing or ice dominates",
+          "body": "Only 2 inches forecast, yet the tool says 70%? The timing and ice factors are carrying it: snow the moment buses run, or a glaze on untreated roads, closes schools faster than a foot of snow that stops by noon. Read the factor breakdown before trusting the headline percentage."
+        }
+      ]
+    },
+    {
+      "id": "refresh-loop",
+      "title": "Refresh and double-check: look tonight, verify again in the morning",
+      "body": "The percentage is only as current as the forecast behind it, and the forecast is rewritten through the night — so the tool is built to be used twice.",
+      "steps": [
+        {
+          "title": "Tonight, before bed",
+          "body": "Run your ZIP in the calculator above, note the percentage and the forecast time it shows, and read the five-factor breakdown. If the verdict says coin flip, set your alarm either way."
+        },
+        {
+          "title": "First thing in the morning",
+          "body": "Run the same ZIP again. The overnight forecast run is the one your district's staff are reading, so the morning percentage is the one to act on."
+        },
+        {
+          "title": "Compare, then act",
+          "body": "If the number held, the forecast firmed up and the call is easier to trust. If it moved, the newer run won — go with the morning figure and the updated factor breakdown beside it."
+        }
+      ]
     }
   ],
   "faq": [
