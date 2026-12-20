@@ -5,7 +5,7 @@
   "heroText": "When the forecast calls for freezing rain instead of snow, the closure math changes. Ice closes school on amounts that would be a non-event as snow, often overnight, while roads and sidewalks glaze before the buses run. Enter your US ZIP code below to get tonight's ice-day odds from the live National Weather Service forecast, with a factor breakdown that shows how much the ice line is driving the number.",
   "ctas": [
     {
-      "label": "Check your ice-day odds",
+      "label": "Enter a ZIP code to check your ice-day odds",
       "href": "/ice-day-calculator/#calculator",
       "primary": true
     }
