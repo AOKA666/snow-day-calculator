@@ -9,6 +9,18 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { PageContent, Route } from "@/lib/content";
 
+// The page's strategy commits to showing when its facts were last checked;
+// the date lives on the route in lib/site-config.json (kept with the content).
+function formatDate(at: string): string {
+  const date = new Date(at);
+  if (Number.isNaN(date.getTime())) return at;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
+}
+
 export default function IceDayCalculatorPage({
   route,
   content,
@@ -32,8 +44,16 @@ export default function IceDayCalculatorPage({
         </HeroTool>
         {(content.sections ?? [])
           .filter((section) => section !== closing)
-          .map((section) => (
+          .map((section, index) => (
             <Section key={section.id} id={section.id} title={section.title}>
+              {route.lastModified && index === 0 ? (
+                <p className="ss-table-checked">
+                  Last updated{" "}
+                  <time dateTime={route.lastModified}>
+                    {formatDate(route.lastModified)}
+                  </time>
+                </p>
+              ) : null}
               {inline(section.body)}
             </Section>
           ))}

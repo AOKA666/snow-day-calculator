@@ -327,9 +327,9 @@
     {
       "id": "worked-example-14201",
       "title": "A worked example you can recompute: ZIP 14201 (Buffalo, NY), tonight 2026-12-17",
-      "body": "This example is dated on purpose: run ZIP 14201 tonight and compare tonight's live forecast against the arithmetic below. On the evening of 2026-12-17, the National Weather Service forecast for 14201 read: 7.2 inches of snow overnight, snow ending before 6 am, a low of 18°F, no ice, wind 12 mph gusting to 24, and a 95% chance of precipitation — snow wrapping up by 5 am, ahead of the commute. The model this page runs in your browser turned those raw inputs into 49% — here is every number behind it, so you can check the method, not just trust the headline.",
+      "body": "This example is dated on purpose: run ZIP 14201 tonight and compare tonight's live forecast against the arithmetic below. On the evening of 2026-12-17, the National Weather Service forecast for 14201 read: 7.2 inches of snow overnight, snow ending before 6 am, a low of 18°F, no ice, wind 12 mph gusting to 24, and a 95% chance of precipitation — snow wrapping up by 5 am, ahead of the commute. The model this page runs in your browser turned those raw inputs into the percentage below — here is every number behind it, so you can check the method, not just trust the headline.",
       "table": {
-        "caption": "How 49% is built from the 2026-12-17 forecast for 14201",
+        "caption": "How the verdict is built from the 2026-12-17 forecast for 14201",
         "columns": [
           "Factor",
           "Raw input",
@@ -388,11 +388,11 @@
       },
       "items": [
         {
-          "title": "From 50.9 to 49%: the confidence step",
+          "title": "From 50.9 to the displayed verdict: the confidence step",
           "body": "The weighted points sum to 37.5 + 12.6 + 0.8 + 0 + 0 = 50.9 out of 100. The model then scales the total by forecast confidence — the 95% chance of precipitation multiplies 50.9 by 0.965 — and rounds, giving the 49% the tool displays. Rerun 14201 in the calculator above and read the factor breakdown beside tonight's number: the weights are identical, only the raw inputs have moved."
         },
         {
-          "title": "Why 49% is still useful",
+          "title": "Why a near-50% result is still useful",
           "body": "A coin-flip band result is exactly when the method pays off. Snowfall scores 85.2 on its own — the storm is real — but none of it sits in the commute, so the honest read is: a true snowfall day is unlikely, a delay or an early close is live, and the morning forecast run decides it."
         }
       ]

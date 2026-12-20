@@ -19,8 +19,16 @@
   {
    "id": "states-by-region",
    "title": "Which states close school most",
-   "body": "The ranking below groups states by how routinely their districts close for winter weather, from the Great Lakes and Upper Midwest at the top through the Northeast to the Rockies. Two things are worth reading with it: the ordering tracks the snowfall band already mapped above, and it is reviewed at publication and refreshed each winter, so a single mild season moves a state by a place or two rather than reshuffling the list. Read the order as a guide to expectations, then let the [calculator at /](/) tell you what tonight actually holds.",
-   "items": [
+   "body": "The ranking below groups states by how routinely their districts close for winter weather, from the Great Lakes and Upper Midwest at the top through the Northeast to the Rockies. Read the order as a guide to expectations, then let the [calculator at /](/) tell you what tonight actually holds.",
+      "items": [
+    {
+     "title": "How to read the ordering",
+     "body": "It tracks the snowfall band already mapped above, so the order follows where winter closures are routine rather than any statewide statistic."
+    },
+    {
+     "title": "How current the ranking is",
+     "body": "It is reviewed at publication and refreshed each winter, so a single mild season moves a state by a place or two rather than reshuffling the list."
+    },
     {
      "title": "Most frequent: the Great Lakes and Upper Midwest",
      "body": "Michigan, Minnesota, Wisconsin, North Dakota, South Dakota and Iowa sit at the top of snow days by state. Districts along Michigan's lake-effect shores and in northwest Pennsylvania and western New York see some of the heaviest snowfall in the country, and lake-effect bands can drop a school-closing snowfall on one district while leaving the next one clear. Here, a snow day is a normal part of the school year rather than an event."
@@ -35,7 +43,7 @@
     },
     {
      "title": "Occasional: everywhere else",
-     "body": "Most states outside these three regions close for snow only in exceptional storms. The exception is ice: a freezing-rain event can close districts in Kentucky, Tennessee, Missouri, Kansas and the mid-Atlantic on a fraction of the snowfall a Michigan district would shrug off, because ice on the roads is more dangerous to school buses than snow that can be plowed."
+     "body": "Most states outside these three regions close for snow only in exceptional storms. The exception is ice: a freezing-rain event can close districts in Kentucky, Tennessee, Missouri, Kansas and the mid-Atlantic on a fraction of the snowfall a Michigan district would shrug off, because ice on the roads is more dangerous to school buses than snow that can be plowed. The National Weather Service's [winter weather safety guidance](https://www.weather.gov/safety/winter) ranks freezing rain among the gravest winter road hazards for exactly this reason."
     }
    ],
    "table": {

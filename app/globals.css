@@ -13,15 +13,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&display=swap");
 
-/* Reading measure: the layout kit's :root sets --ss-measure: 80ch, which runs
-   body copy 84–100 characters a line at 1440px. In the site's rendering fonts
-   ch is wide (11px at 18px), so 52ch measures ~570px ≈ 65–71 characters a line,
-   landing every page's paragraphs inside the 45–75 character comfort band and
-   the tool's reading blocks under 90. :root:root out-weighs the kit's :root
-   regardless of import order. */
-:root:root {
-  --ss-measure: 52ch;
-}
+/* Reading measure: the site renders body copy at the layout kit's own
+   --ss-measure (80ch). A post-launch override at 52ch measured ~44 characters
+   a line in QA — under the 45-character floor — and left paragraphs (576px)
+   and section heads (--ss-lead, 880px) on three different right edges; the
+   kit's 80ch ≈ the lead cap, so reading text and headings share one measure
+   at ~68 characters a line. */
 
 /* The section head's lead escapes the container's measure: the kit caps
    .ss-head itself at --ss-lead (880px), so the lead's own cap keeps it on the
