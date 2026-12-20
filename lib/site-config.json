@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Snow Day Calculator – Will School Be Closed Tomorrow?",
-      "description": "Enter your zip code for a snow day percentage on tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown.",
+      "title": "Snow Day Calculator: Will School Close Tomorrow? Free ZIP Check",
+      "description": "Enter your ZIP for tomorrow's snow day percentage from the live National Weather Service forecast. See snowfall, ice, timing and wind factors — no account, runs",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:6bca6809f87c64770431693a78c187ba619ba24ac9cc960c04f11f345489a3de",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-14"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/privacy/",

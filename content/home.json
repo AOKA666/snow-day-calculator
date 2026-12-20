@@ -1,6 +1,6 @@
 {
-  "title": "Snow Day Calculator – Will School Be Closed Tomorrow?",
-  "description": "Enter your zip code for a snow day percentage on tomorrow's school closings, built from the live National Weather Service forecast with a factor breakdown.",
+  "title": "Snow Day Calculator: Will School Close Tomorrow? Free ZIP Check",
+  "description": "Enter your ZIP for tomorrow's snow day percentage from the live National Weather Service forecast. See snowfall, ice, timing and wind factors — no account, runs",
   "h1": "Snow Day Calculator",
   "heroText": "Type in a US zip code and this snow day calculator shows the chance schools close tomorrow, as one percentage with a factor breakdown underneath. The forecast comes from the National Weather Service, the math runs in your browser, and no account is needed. Check the number tonight and refresh it in the morning as the forecast firms up.",
   "ctas": [
@@ -198,11 +198,33 @@
       ],
       "table": {
         "caption": "Tonight's two checks, at a glance",
-        "columns": ["When to run it", "What the number means then", "What to do"],
+        "columns": [
+          "When to run it",
+          "What the number means then",
+          "What to do"
+        ],
         "rows": [
-          { "cells": ["The night before", "50–79% is a genuine coin flip; the morning forecast update usually decides it", "Run the calculator and note the verdict"] },
-          { "cells": ["Early in the morning", "The overnight update is in — the same data your superintendent's team is reading", "Run it again; treat this second result as the one that matters"] },
-          { "cells": ["If the result looks wrong", "Your report is what tunes the model between winters", "Send the zip code, the percentage and what your district did through the contact form"] }
+          {
+            "cells": [
+              "The night before",
+              "50–79% is a genuine coin flip; the morning forecast update usually decides it",
+              "Run the calculator and note the verdict"
+            ]
+          },
+          {
+            "cells": [
+              "Early in the morning",
+              "The overnight update is in — the same data your superintendent's team is reading",
+              "Run it again; treat this second result as the one that matters"
+            ]
+          },
+          {
+            "cells": [
+              "If the result looks wrong",
+              "Your report is what tunes the model between winters",
+              "Send the zip code, the percentage and what your district did through the contact form"
+            ]
+          }
         ]
       }
     },
@@ -308,13 +330,59 @@
       "body": "This example is dated on purpose: run ZIP 14201 tonight and compare tonight's live forecast against the arithmetic below. On the evening of 2026-12-17, the National Weather Service forecast for 14201 read: 7.2 inches of snow overnight, snow ending before 6 am, a low of 18°F, no ice, wind 12 mph gusting to 24, and a 95% chance of precipitation — snow wrapping up by 5 am, ahead of the commute. The model this page runs in your browser turned those raw inputs into 49% — here is every number behind it, so you can check the method, not just trust the headline.",
       "table": {
         "caption": "How 49% is built from the 2026-12-17 forecast for 14201",
-        "columns": ["Factor", "Raw input", "Score (0–100)", "Weight", "Weighted points"],
+        "columns": [
+          "Factor",
+          "Raw input",
+          "Score (0–100)",
+          "Weight",
+          "Weighted points"
+        ],
         "rows": [
-          { "cells": ["Snowfall", "7.2 in overnight", "85.2", "44%", "37.5"] },
-          { "cells": ["Temperature", "18°F", "79", "16%", "12.6"] },
-          { "cells": ["Wind", "12 mph sustained, gusts to 24 — the model weighs sustained wind", "8", "10%", "0.8"] },
-          { "cells": ["Timing", "snow ends by 5 am — none of it sits in the 5:30–10:00 commute window", "0", "14%", "0"] },
-          { "cells": ["Ice", "none forecast", "0", "16%", "0"] }
+          {
+            "cells": [
+              "Snowfall",
+              "7.2 in overnight",
+              "85.2",
+              "44%",
+              "37.5"
+            ]
+          },
+          {
+            "cells": [
+              "Temperature",
+              "18°F",
+              "79",
+              "16%",
+              "12.6"
+            ]
+          },
+          {
+            "cells": [
+              "Wind",
+              "12 mph sustained, gusts to 24 — the model weighs sustained wind",
+              "8",
+              "10%",
+              "0.8"
+            ]
+          },
+          {
+            "cells": [
+              "Timing",
+              "snow ends by 5 am — none of it sits in the 5:30–10:00 commute window",
+              "0",
+              "14%",
+              "0"
+            ]
+          },
+          {
+            "cells": [
+              "Ice",
+              "none forecast",
+              "0",
+              "16%",
+              "0"
+            ]
+          }
         ],
         "lastCheckedAt": "2026-12-17T21:00:00-05:00"
       },
