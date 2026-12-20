@@ -14,15 +14,16 @@
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&display=swap");
 
 /* Reading measure: the site renders body copy at the layout kit's own
-   --ss-measure (80ch). A post-launch override at 52ch measured ~44 characters
-   a line in QA — under the 45-character floor — and left paragraphs (576px)
-   and section heads (--ss-lead, 880px) on three different right edges; the
-   kit's 80ch ≈ the lead cap, so reading text and headings share one measure
-   at ~68 characters a line. */
+   --ss-measure, narrowed here from the kit's 80ch. QA measured 87–97
+   characters a line at 80ch (design-floor prose-measure wants 45–75); an
+   earlier 52ch override measured ~44 — under the 45-character floor — and
+   put prose, the lead cap and section heads on different right edges.
+   60ch keeps every one of those caps on the shared --ss-measure variable
+   and lands at ~65–73 characters a line, inside the floor's window. */
 
 /* The section head's lead escapes the container's measure: the kit caps
    .ss-head itself at --ss-lead (880px), so the lead's own cap keeps it on the
-   same reading rhythm — at its 22.5px step, 52ch ≈ 64 characters a line. */
+   same reading rhythm as the prose below it. */
 .ss-head .ss-lead {
   max-inline-size: var(--ss-measure);
   /* Post-launch: balance the lead's last line against its widest (a 135px stub under an 862px line read as a broken measure). */
@@ -37,6 +38,10 @@
 }
 
 :root {
+  /* Narrow the kit's reading measure (80ch) to ~65–73 chars/line, inside the
+     45–75 design floor (prose-measure) and still one shared variable. */
+  --ss-measure: 60ch;
+
   /* --ground paints the page's navy (html/body, the hero and the chrome);
      --background is the reading ground the ink tokens are tuned for. */
   --ground: #1B2B3C;
@@ -246,6 +251,9 @@ h1, h2, h3 {
 .ss-flow .ss-band-mean,
 .ss-band-row .ss-band-mean {
   color: var(--text);
+  /* A band row's explainer is body copy: keep it on the site's reading
+     measure so a full-width row doesn't run past 75 chars a line. */
+  max-inline-size: var(--ss-measure);
 }
 
 main :where(a:not([class])) {
