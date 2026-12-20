@@ -165,6 +165,17 @@
       "navLabel": "Snow Days by State",
       "lastModified": "2026-12-15",
       "canonical": "/states/"
+    },
+    {
+      "path": "/ice-day-calculator/",
+      "contentKey": "ice-day-calculator",
+      "role": "tool_variant",
+      "title": "Ice Day Calculator – Ice & Freezing Rain School Closure Odds",
+      "description": "Enter your ZIP to check the chance school closes for ice. The live National Weather Service forecast weighs ice accumulation alongside snowfall, timing and cold.",
+      "index": true,
+      "navLabel": "Ice Day Calculator",
+      "lastModified": "2026-12-20",
+      "canonical": "/ice-day-calculator/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "Snow Days by State",
       "href": "/states/"
+    },
+    {
+      "label": "Ice Day Calculator",
+      "href": "/ice-day-calculator/"
     },
     {
       "label": "Contact",
@@ -194,6 +209,10 @@
         {
           "label": "Snow Days by State",
           "href": "/states/"
+        },
+        {
+          "label": "Ice Day Calculator",
+          "href": "/ice-day-calculator/"
         }
       ]
     },

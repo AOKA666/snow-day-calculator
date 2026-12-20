@@ -1,0 +1,55 @@
+{
+  "title": "Ice Day Calculator – Ice & Freezing Rain School Closure Odds",
+  "description": "Enter your ZIP to check the chance school closes for ice. The live National Weather Service forecast weighs ice accumulation alongside snowfall, timing and cold.",
+  "h1": "Ice Day Calculator: Will School Close for Ice?",
+  "heroText": "When the forecast calls for freezing rain instead of snow, the closure math changes. Ice closes school on amounts that would be a non-event as snow, often overnight, while roads and sidewalks glaze before the buses run. Enter your US ZIP code below to get tonight's ice-day odds from the live National Weather Service forecast, with a factor breakdown that shows how much the ice line is driving the number.",
+  "ctas": [
+    {
+      "label": "Check your ice-day odds",
+      "href": "/ice-day-calculator/#calculator",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-result-means",
+      "title": "What the number is — and what it isn't",
+      "body": "This page runs the same calculator you'll find on the [homepage](/), framed for ice and freezing-rain events rather than all-out snowstorms. The percentage it returns is the site's five-factor model — snowfall, timing, temperature, ice and wind — computed from the live National Weather Service forecast for your ZIP code. Ice is one line in that factor breakdown, not a separate calculation, so this page shows you how an ice forecast moves the overall closure odds rather than producing an ice-only probability. Read the breakdown: on freezing-rain nights you can see exactly how much the ice line is lifting the number above what the snowfall amount alone would suggest."
+    },
+    {
+      "id": "why-ice-closes-school",
+      "title": "Why a thin glaze closes school when snow wouldn't",
+      "body": "Ice is the factor superintendents fear most, and the reason is simple: snow can be plowed, salted and sanded — a glaze of ice on untreated side roads, hills and bus routes cannot be fixed before the morning run. Even a thin glaze roughly doubles the caution, because a bus that handles six inches of snow safely can slide on a quarter-inch of ice. That is why ice closures happen on amounts that would barely register as snow: freezing rain at temperatures just below freezing, falling overnight so the glaze sets before anyone can treat the roads. It is also why a freezing-rain event can close districts in states that almost never close for snow. You can see the pattern state by state in the [guide to snow days by state](/states/)."
+    },
+    {
+      "id": "when-ice-is-the-threat",
+      "title": "When ice is the main threat in your result",
+      "body": "Two forecast signals tell you ice is doing most of the work tonight. The first is a freezing-rain forecast: precipitation arriving while surface temperatures sit at or below freezing, glazing instead of accumulating. The second is a winter storm warning that mentions ice — forecasters issue those when accumulation is minor but travel will be dangerous. When either is true for your ZIP, look at the ice line in your factor breakdown. If it dominates the other factors, the model is telling you the closure chance comes from road conditions, not from shoveling. If snowfall or wind dominates instead, you're looking at a conventional snow day, and the ice line is only supporting the number."
+    },
+    {
+      "id": "refresh-the-forecast",
+      "title": "Refresh before you trust the number",
+      "body": "Ice forecasts are notoriously restless: freezing rain often hinges on a degree or two at the surface, so the forecast can change several times in the evening and overnight before an event. A run that shows freezing rain at 9 p.m. can show plain rain or plain snow by midnight. Re-enter your ZIP to refresh the estimate with the newest forecast — the calculator always computes from the live National Weather Service data, same as the homepage tool. If you want to watch the risk across the whole week rather than one night, the [homepage calculator](/) gives you the full week view."
+    },
+    {
+      "id": "where-it-works",
+      "title": "Where the calculator works",
+      "body": "The calculator accepts US ZIP codes only, because its forecasts come from the National Weather Service's public API, which does not cover addresses outside the United States. This is the same scope as the homepage: no sign-up, no pop-ups, and the whole calculation runs in your browser from the official forecast."
+    },
+    {
+      "id": "check-your-zip",
+      "title": "Check your ZIP for tonight's ice odds",
+      "body": "You have the full picture: what the number means, why a glaze outranks snow, and what to look for in the ice line of your breakdown. Scroll back to the calculator at the top of this page, enter your ZIP, and check your ice-day odds for tonight."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My district closed on a low percentage during the last ice storm. Why?",
+      "answer": "The calculator reads the National Weather Service forecast, not your district's own playbook. Each superintendent weighs local factors the model can't see — which roads get treated first, how many bus routes climb untreated hills, how early the buses start. Ice widens that gap more than snow does, because the difference between a safe morning and a closed one is often a single untreated hill rather than an accumulation total."
+    },
+    {
+      "question": "Is this calculator different from the one on the homepage?",
+      "answer": "It's the same tool, preset and framed here for ice and freezing-rain events. Both run the identical five-factor model on the same live forecast, so you'll get the same result for a ZIP code on either page — this page just teaches you how to read the ice line in the breakdown."
+    }
+  ]
+}

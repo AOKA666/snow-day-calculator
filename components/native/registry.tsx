@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import StatesPage from "./StatesPage";
+import IceDayCalculatorPage from "./IceDayCalculatorPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 
@@ -26,6 +27,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/states/": StatesPage,
+  "/ice-day-calculator/": IceDayCalculatorPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };
