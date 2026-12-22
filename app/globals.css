@@ -25,7 +25,10 @@
    .ss-head itself at --ss-lead (880px), so the lead's own cap keeps it on the
    same reading rhythm as the prose below it. */
 .ss-head .ss-lead {
-  max-inline-size: var(--ss-measure);
+  /* Post-launch: the lead is display text, so it shares the heading measure
+     (--ss-lead, 880) instead of its own 60ch-at-step-1 (~840) — two widths on
+     the page, not three. */
+  max-inline-size: var(--ss-lead);
   /* Post-launch: balance the lead's last line against its widest (a 135px stub under an 862px line read as a broken measure). */
   text-wrap: balance;
 }
@@ -653,6 +656,9 @@ textarea {
   margin: -4px 0 var(--ss-group);
   font-size: 13px;
   color: var(--muted);
+  /* Post-launch: a standalone checked-line under a heading sits on the reading
+     measure like the prose around it, not the card's full width. */
+  max-inline-size: var(--ss-measure);
 }
 
 .ss-table-card table {
@@ -740,6 +746,16 @@ textarea {
   font-weight: 700;
   color: var(--accent-deep);
   white-space: nowrap;
+}
+
+/* A key-facts aside reuses the bands card, but its first cell carries a word
+   label ("Five factors"), not a numeric range — body size, not the 24px
+   display range type. */
+.ss-bands.ss-facts .ss-band-range {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .ss-band-gauge {

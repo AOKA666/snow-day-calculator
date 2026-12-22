@@ -2,9 +2,10 @@
 // the same homepage calculator on the first screen (no new tool), the approved
 // copy as reading sections around it, and the page's own closing action back
 // to the calculator. In the /states/ family: same header, footer and kit.
-import { HeroTool, Section, Faq, Closing, inline } from "@/components/Layout";
+import { HeroTool, Section, Faq, Closing } from "@/components/Layout";
 import { SkipLink, SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import SnowDayTool from "./SnowDayTool";
+import { bodyParagraphs, SectionAside } from "./ContentBits";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { PageContent, Route } from "@/lib/content";
@@ -45,7 +46,12 @@ export default function IceDayCalculatorPage({
         {(content.sections ?? [])
           .filter((section) => section !== closing)
           .map((section, index) => (
-            <Section key={section.id} id={section.id} title={section.title}>
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              aside={section.aside ? <SectionAside aside={section.aside} /> : undefined}
+            >
               {route.lastModified && index === 0 ? (
                 <p className="ss-table-checked">
                   Last updated{" "}
@@ -54,7 +60,7 @@ export default function IceDayCalculatorPage({
                   </time>
                 </p>
               ) : null}
-              {inline(section.body)}
+              {bodyParagraphs(section.body)}
             </Section>
           ))}
         {faq.length ? (

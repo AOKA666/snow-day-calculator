@@ -63,6 +63,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Key facts that belong beside the prose (rendered by the pages in the kit's bands card). */
+  aside?: { title: string; rows: { label: string; text: string }[] };
 };
 
 export type PageContent = {
@@ -156,14 +158,23 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // Blank lines in the copy are paragraph breaks (the reading pages split a
+  // body on them into real <p>s): sanitize each block, then rejoin with the
+  // breaks intact instead of flattening the body into one wall of text.
+  return String(value ?? "")
+    .split(/\n[ \t]*\n/)
+    .map((block) => {
+      const normalized = stripEvidenceMarkers(block).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+      if (!normalized) return "";
+      return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim();
+    })
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
-    .trim();
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

@@ -1,8 +1,9 @@
 // Keep the estimate and timing visible, with supporting detail in Common questions.
 import "../../app/globals.css";
-import { HeroTool, Section, Points, Closing, Faq, inline } from "@/components/Layout";
+import { HeroTool, Section, Points, Closing, Faq } from "@/components/Layout";
 import { SkipLink, SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import SnowDayTool from "./SnowDayTool";
+import { bodyParagraphs, SectionAside } from "./ContentBits";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import entityMarks from "@/lib/entity-marks.json";
@@ -111,8 +112,13 @@ const readingIds = new Set([
 function renderSection(section: PageSection, strings: Strings) {
   if (readingIds.has(section.id)) return null;
   return (
-    <Section key={section.id} id={section.id} title={section.title}>
-      {inline(section.body)}
+    <Section
+      key={section.id}
+      id={section.id}
+      title={section.title}
+      aside={section.aside ? <SectionAside aside={section.aside} /> : undefined}
+    >
+      {bodyParagraphs(section.body)}
       {section.items?.length ? <Points items={points(section.items)} /> : null}
       {section.steps?.length ? <Points items={points(section.steps)} ordered /> : null}
       {section.table ? <FactorTableCard table={section.table} strings={strings} /> : null}
@@ -129,7 +135,7 @@ function ReadingDetail({ section, strings }: { section: PageSection; strings: St
         {section.id === "accuracy-honest" && updated ? (
           <p className="ss-table-checked">Last updated <time dateTime={updated}>{formatDate(updated)}</time></p>
         ) : null}
-        <p>{inline(section.body)}</p>
+        {bodyParagraphs(section.body)}
         {section.steps?.length ? <Points items={points(section.steps)} ordered /> : null}
         {section.table ? (
           section.id === "forecast-source" ? <BandsAside table={section.table} /> :

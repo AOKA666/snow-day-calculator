@@ -1,11 +1,12 @@
 // /states/ — the snow-days-by-state guide: the approved copy as reading
 // sections on the navy ground, drawn in the /cookies/ family, then the page's
 // one closing action back to the calculator on the homepage.
-import { Section, Points, Faq, Closing, inline } from "@/components/Layout";
+import { Section, Points, Faq, Closing } from "@/components/Layout";
 import { SkipLink, SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { PageContent, Route } from "@/lib/content";
+import { bodyParagraphs, SectionAside } from "./ContentBits";
 
 // The page's strategy commits to showing when its facts were last checked;
 // the date lives on the route in lib/site-config.json (kept with the content).
@@ -76,8 +77,13 @@ export default function StatesPage({
           ) : null}
         </Section>
         {(content.sections ?? []).filter(section => section !== closing).map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
-            {inline(section.body)}
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            aside={section.aside ? <SectionAside aside={section.aside} /> : undefined}
+          >
+            {bodyParagraphs(section.body)}
             {section.table ? <GuideTable table={section.table} /> : null}
             {section.items?.length ? (
               <Points

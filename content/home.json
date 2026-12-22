@@ -307,7 +307,7 @@
     {
       "id": "accuracy-direct-answer",
       "title": "How accurate is this calculator: the direct answer",
-      "body": "This snow day calculator is an estimate built from tonight's official forecast — good for deciding whether to set an alarm, not a promise. It reads the same National Weather Service forecast your district does and applies published weights to five factors, so every number it shows can be traced back to its inputs; what it cannot do is guarantee what a superintendent decides by 6 am. When the forecast verifies, the percentage is a solid guide; when the storm shifts 50 miles overnight, the honest answer shifts with it."
+      "body": "This snow day calculator is an estimate built from tonight's official forecast — good for deciding whether to set an alarm, not a promise.\n\nIt reads the same National Weather Service forecast your district does and applies published weights to five factors, so every number it shows can be traced back to its inputs; what it cannot do is guarantee what a superintendent decides by 6 am.\n\nWhen the forecast verifies, the percentage is a solid guide; when the storm shifts 50 miles overnight, the honest answer shifts with it."
     },
     {
       "id": "accuracy-limits",
@@ -323,15 +323,15 @@
           "body": "Superintendent judgment, calamity-day budgets, remote-learning policies and rural bus routes appear in no weather feed. The percentage estimates the weather's pull on the decision; it cannot know the decision itself."
         },
         {
-          "title": "Treat a low-confidence or near-50% result as a coin flip",
-          "body": "When the inputs genuinely disagree, the number lands near 50 — that band is the model saying it cannot tell. Set the alarm as if school is on, and recheck in the morning when a fresher forecast run exists."
+          "title": "Treat a low-confidence result as a coin flip",
+          "body": "When the inputs genuinely disagree, the number lands in the coin-flip band — the model saying it cannot tell. Set the alarm as if school is on, and recheck in the morning when a fresher forecast run exists."
         }
       ]
     },
     {
       "id": "worked-example-14201",
       "title": "A worked example you can recompute: ZIP 14201 (Buffalo, NY), tonight 2026-12-17",
-      "body": "This example is dated on purpose: run ZIP 14201 tonight and compare tonight's live forecast against the arithmetic below. On the evening of 2026-12-17, the National Weather Service forecast for 14201 read: 7.2 inches of snow overnight, snow ending before 6 am, a low of 18°F, no ice, wind 12 mph gusting to 24, and a 95% chance of precipitation — snow wrapping up by 5 am, ahead of the commute. The model this page runs in your browser turned those raw inputs into the percentage below — here is every number behind it, so you can check the method, not just trust the headline.",
+      "body": "This example is dated on purpose: run ZIP 14201 tonight and compare tonight's live forecast against the arithmetic below.\n\nOn the evening of 2026-12-17, the National Weather Service forecast for 14201 read: 7.2 inches of snow overnight, snow ending before 6 am, a low of 18°F, no ice, wind 12 mph gusting to 24, and a 95% chance of precipitation — snow wrapping up by 5 am, ahead of the commute.\n\nThe model this page runs in your browser turned those raw inputs into the percentage below — here is every number behind it, so you can check the method, not just trust the headline.",
       "table": {
         "caption": "How the verdict is built from the 2026-12-17 forecast for 14201",
         "columns": [
@@ -396,7 +396,7 @@
           "body": "The weighted points sum to 37.5 + 12.6 + 0.8 + 0 + 0 = 50.9 out of 100. The model then scales the total by forecast confidence — the 95% chance of precipitation multiplies 50.9 by 0.965 — and rounds, giving the 49% the tool displays. Rerun 14201 in the calculator above and read the factor breakdown beside tonight's number: the weights are identical, only the raw inputs have moved."
         },
         {
-          "title": "Why a near-50% result is still useful",
+          "title": "Why a coin-flip verdict is still useful",
           "body": "A coin-flip band result is exactly when the method pays off. Snowfall scores 85.2 on its own — the storm is real — but none of it sits in the commute, so the honest read is: a true snowfall day is unlikely, a delay or an early close is live, and the morning forecast run decides it."
         }
       ]

@@ -14,7 +14,24 @@
   {
    "id": "how-many-snow-days",
    "title": "How many snow days do US schools get?",
-   "body": "There is no single national number, because closures are decided district by district, not counted nationally. No agency publishes official counts of snow days by state, so the ranking below reads district behavior against climate records rather than any statewide statistic. What is verifiable is the pattern behind them: the National Weather Service's climate records show snowfall is heavily concentrated in a band covering the Great Lakes states, upstate New York and northern New England, with a second band through the Rockies. Districts in those areas plan for winter closures the way southern districts plan for hurricane days, and their calendars often build make-up days in from the start. If you want the underlying snowfall numbers for your own area, the National Weather Service publishes [climate records for every US station](https://www.weather.gov/wrh/climate), and you can skip straight to the forecast that matters tonight on the [calculator at /](/)."
+   "body": "There is no single national number, because closures are decided district by district, not counted nationally. No agency publishes official counts of snow days by state, so the ranking below reads district behavior against climate records rather than any statewide statistic. Districts in the snowfall band plan for winter closures the way southern districts plan for hurricane days, and their calendars often build make-up days in from the start. If you want the underlying snowfall numbers for your own area, the National Weather Service publishes [climate records for every US station](https://www.weather.gov/wrh/climate), and you can skip straight to the forecast that matters tonight on the [calculator at /](/).",
+   "aside": {
+    "title": "Where the snowfall concentrates",
+    "rows": [
+     {
+      "label": "Band 1",
+      "text": "the Great Lakes states, upstate New York and northern New England — where closures are routine"
+     },
+     {
+      "label": "Band 2",
+      "text": "a second snowfall band through the Rockies"
+     },
+     {
+      "label": "The records behind it",
+      "text": "the National Weather Service's climate records, which the ranking below reads district behavior against"
+     }
+    ]
+   }
   },
   {
    "id": "states-by-region",
