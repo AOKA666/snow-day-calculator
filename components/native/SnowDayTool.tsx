@@ -10,6 +10,7 @@ import { ToolFrame, Field, PrimaryAction } from "@/components/Layout";
 import {
   capabilityRunners,
 } from "@/lib/capabilities";
+import { track } from "@/lib/shipsite-events";
 import {
   ZipNotFoundError,
   type SnowDayResult,
@@ -148,6 +149,10 @@ export default function SnowDayTool({ strings }: { strings: Strings }) {
     link.download = `snow-day-${result.zip}.txt`;
     link.setAttribute("data-shipsite-export", "txt");
     document.body.appendChild(link);
+    // Reported at once, here: the download click can end the page before the
+    // kit's deferred export capture (1.2 s) ever flushes, so the site sends
+    // the event itself; the kit's later capture dedupes against this one.
+    track("export", { format: "txt" });
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
