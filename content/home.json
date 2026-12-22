@@ -290,6 +290,10 @@
           "body": "Enter your ZIP code on this page. Note the forecast time, the percentage and which factors stand out. If you check again before midnight, compare the gauges for the same morning."
         },
         {
+          "title": "Will school close on Monday?",
+          "body": "Enter your ZIP on Sunday evening to check Monday. Imagine two forecasts for three inches of snow. In one, snow ends at midnight. In the other, it falls from 6 to 9 a.m. Monday. The second overlaps bus pickup, so the timing factor can raise the estimate even with the same snow total."
+        },
+        {
           "title": "Tomorrow morning",
           "body": "For today’s commute, check the latest local forecast on [weather.gov](https://www.weather.gov/). Is snow still expected during pickup? Compare that timing with what you saw last night, then check your district’s announcement."
         }
