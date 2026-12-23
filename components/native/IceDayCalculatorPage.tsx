@@ -2,7 +2,7 @@
 // the same homepage calculator on the first screen (no new tool), the approved
 // copy as reading sections around it, and the page's own closing action back
 // to the calculator. In the /states/ family: same header, footer and kit.
-import { HeroTool, Section, Faq, Closing } from "@/components/Layout";
+import { HeroTool, Section, Points, Faq, Closing } from "@/components/Layout";
 import { SkipLink, SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import SnowDayTool from "./SnowDayTool";
 import { bodyParagraphs, SectionAside } from "./ContentBits";
@@ -33,6 +33,8 @@ export default function IceDayCalculatorPage({
   const closing = content.sections?.find(
     (section) => section.id === "check-your-zip",
   );
+  const points = (list: Array<{ title?: string; body?: string }>) =>
+    list.map((item) => ({ title: item.title, text: item.body ?? "" }));
   const faq = content.faq ?? [];
   const cta = content.ctas?.[0];
   return (
@@ -61,6 +63,9 @@ export default function IceDayCalculatorPage({
                 </p>
               ) : null}
               {bodyParagraphs(section.body)}
+              {section.items?.length ? (
+                <Points items={points(section.items)} />
+              ) : null}
             </Section>
           ))}
         {faq.length ? (
