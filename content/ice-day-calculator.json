@@ -32,7 +32,7 @@
     {
       "id": "why-ice-closes-school",
       "title": "Why a thin glaze closes school when snow wouldn't",
-      "body": "Ice is the factor superintendents fear most, and the reason is simple: snow can be plowed, salted and sanded — a glaze of ice on untreated side roads, hills and bus routes cannot be fixed before the morning run. Even a thin glaze roughly doubles the caution, because a bus that handles six inches of snow safely can slide on a quarter-inch of ice — the [National Weather Service's winter safety guidance](https://www.weather.gov/safety/winter) counts thousands of traffic injuries every winter on exactly those slippery roads. That is why ice closures happen on amounts that would barely register as snow: freezing rain at temperatures just below freezing, falling overnight so the glaze sets before anyone can treat the roads. It is also why a freezing-rain event can close districts in states that almost never close for snow — the pattern is visible state by state in the [guide to snow days by state](/states/).",
+      "body": "Ice is the factor superintendents fear most, and the reason is simple: snow can be plowed, salted and sanded — a glaze of ice cannot.",
       "aside": {
         "title": "Snow against a quarter-inch of ice",
         "rows": [
@@ -49,7 +49,21 @@
             "text": "even a thin glaze doubles it, and the National Weather Service's [winter safety guidance](https://www.weather.gov/safety/winter) counts thousands of traffic injuries every winter on exactly those slippery roads"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "title": "A glaze cannot be fixed before the morning run",
+          "body": "Ice on untreated side roads, hills and bus routes cannot be plowed, salted or sanded away in time. Even a thin glaze roughly doubles the caution, because a bus that handles six inches of snow safely can slide on a quarter-inch of ice."
+        },
+        {
+          "title": "Why ice closures happen on amounts that barely register as snow",
+          "body": "Freezing rain falls at temperatures just below freezing, overnight, so the glaze sets before anyone can treat the roads — and the [National Weather Service's winter safety guidance](https://www.weather.gov/safety/winter) counts thousands of traffic injuries every winter on exactly those slippery roads."
+        },
+        {
+          "title": "States that almost never shut for snow still close for ice",
+          "body": "A freezing-rain event can close districts in states that almost never close for snow — the pattern is visible state by state in the [guide to snow days by state](/states/)."
+        }
+      ]
     },
     {
       "id": "when-ice-is-the-threat",

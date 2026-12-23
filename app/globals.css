@@ -155,7 +155,6 @@ h1, h2, h3 {
 
 .ss-header {
   background: #16242F;
-  border-block-end: 1px solid rgba(237, 242, 247, 0.14);
 }
 
 .ss-header a:not(.ss-brand) {
@@ -196,7 +195,6 @@ h1, h2, h3 {
 
 .ss-footer {
   background: #16242F;
-  border-block-start: 1px solid rgba(237, 242, 247, 0.14);
 }
 
 .ss-footer-group h2 {
@@ -325,11 +323,11 @@ main :where(a:not([class])):hover {
   color: var(--text);
   /* Post-launch (390px): the frame's fill matched the page's light band
      (#F5F8FB on #F5F8FB) and its hairline edge sat under the 3:1 non-text
-     floor, so the tool read as loose controls. Give the card a white fill, a
-     stronger edge and a soft shadow so it reads as one box on every width. */
+     floor, so the tool read as loose controls. The white fill and the
+     stronger edge make it read as one box on every width; the flat surface
+     keeps the card on the page's ground (no shadow at rest). */
   background: #FFFFFF;
   border: 1px solid var(--line-strong);
-  box-shadow: 0 1px 3px rgb(22 36 47 / 0.12);
 }
 
 .ss-fields {
@@ -750,12 +748,15 @@ textarea {
 
 /* A key-facts aside reuses the bands card, but its first cell carries a word
    label ("Five factors"), not a numeric range — body size, not the 24px
-   display range type. */
+   display range type, and it wraps like the word it is (the tool's numeric
+   ranges keep their nowrap; a wrapped label must not widen the grid past
+   its container, which is what pushed the page sideways on narrow widths). */
 .ss-bands.ss-facts .ss-band-range {
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
+  white-space: normal;
 }
 
 .ss-band-gauge {
@@ -896,4 +897,28 @@ textarea {
 .ss-index-list a:hover,
 .ss-index-list a[aria-current="location"] {
   color: var(--text);
+}
+
+/* ---------- post-launch taste pass: hairlines ---------- */
+
+/* Lines are only for real tables and form fields. The kit and this site
+   separated the FAQ, its items, plain details and the stacked point rows
+   with 1px rules; the space and tone steps already there carry the
+   separation instead. Same selectors as the kit, loaded after frame.css,
+   so these win; table rules (frame's th/td, .ss-table-card) stay. */
+.ss-faq {
+  border-block-start: 0;
+}
+
+.ss-faq-item {
+  border-block-end: 0;
+}
+
+main details:not([class], .ss-tool details) {
+  border-block-start: 0;
+  border-block-end: 0;
+}
+
+.ss-points[data-trio="rows"] > li + li {
+  border-block-start: 0;
 }
